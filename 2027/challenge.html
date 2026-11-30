@@ -223,7 +223,7 @@
         <div class="prose">
             <h2>Evaluation and submission</h2>
             <p>Codabench automatically evaluates model predictions by comparing the predicted fMRI time series with the corresponding withheld measurements. ID testing uses all recorded levels from Super Mario All-Stars, comprising approximately 4 to 8 hours of gameplay per subject. OOD testing uses approximately two hours of gameplay per subject. Both test sets contain data from <span class="subj">sub-01</span>, <span class="subj">sub-02</span>, <span class="subj">sub-03</span>, <span class="subj">sub-05</span> and <span class="subj">sub-06</span>.</p>
-            <p>For each subject and game, the predicted and measured fMRI time series are concatenated across all corresponding gameplay videos in the test set. Pearson’s correlation coefficient (<em class="stat">r</em>) is then calculated between the predicted and measured sequences separately for each of the 1,134 brain parcels.</p>
+            <p>For each subject and game, the predicted and measured fMRI time series are concatenated across all corresponding gameplay videos in the test set. The first six fMRI samples of each gameplay video are not scored. Pearson’s correlation coefficient (<em class="stat">r</em>) is then calculated between the predicted and measured sequences separately for each of the 1,134 brain parcels.</p>
             <p>The parcel correlations are averaged to obtain one score per subject and game. For the OOD test set, which contains multiple games, game scores are averaged within each subject, weighting games equally. The scores are finally averaged across subjects to obtain a single prediction accuracy score per submission. The ID scores determine submission rankings on the public leaderboard during the Development Phase, whereas the OOD scores determine the final challenge ranking.</p>
 
             <div class="block" id="submission">
@@ -293,7 +293,7 @@
                         <tbody>
                             <tr><td>Video</td><td>Activations from the final pooling layer of the pretrained Slow R50 video network, projected onto the first 100 principal components.</td></tr>
                             <tr><td>Audio</td><td>Mel-frequency cepstral coefficients (MFCCs), averaged within each TR and projected onto the first 10 principal components.</td></tr>
-                            <tr><td>Controller actions</td><td>Fraction of each TR for which each controller action is held, using nine action labels.</td></tr>
+                            <tr><td>Controller actions</td><td>Fraction of each TR for which each controller action is held, using eight action labels.</td></tr>
                             <tr><td>Game events</td><td>A 384-dimensional embedding represents each event description. Within each TR, the model sums the embeddings weighted by the fraction of the TR each event was active (1 for an instantaneous event that occurred) and appends the sum of these weights as the 385th feature.</td></tr>
                         </tbody>
                     </table>
