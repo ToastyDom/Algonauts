@@ -547,6 +547,7 @@ html[data-theme="light"] .pd--2 .pd-medal { --medal: #b9bfcb; }
 
 /* Figures */
 .figure { margin: 28px 0 0; }
+.figure--block { margin-top: clamp(36px, 5vw, 52px); }   /* Figure 2 */
 .figure-mat { display: block; background: #fff; border-radius: var(--r); padding: clamp(8px, 1.4vw, 16px); }
 .figure-mat img { width: 100%; height: auto; }
 .figure figcaption { margin-top: 12px; color: var(--text-dim); font-size: .9rem; max-width: 96ch; }
