@@ -74,7 +74,7 @@
             <h1>The Algonauts Project 2027 Challenge</h1>
             <p class="tagline">How the Human Brain Makes Sense of Video Games</p>
             <p class="launch-badge">Launching <strong>December 14, 2026</strong></p>
-            <p class="lead">Build encoding models that predict the fMRI responses of subjects playing video games, and test how well they generalize across games.</p>
+            <p class="lead">Build encoding models that predict human fMRI responses to video game play, and that generalize across games.</p>
             <div class="btn-row">
                 <a href="#" class="btn btn-primary">Challenge Paper</a><!-- TODO: paper link -->
                 <a href="#" class="btn btn-ghost">Development Kit</a><!-- TODO: Colab link -->
@@ -137,13 +137,13 @@
                 <ul class="news-list">
                     <li>
                         <time datetime="2026-11">Nov 2026</time>
-                        <p><strong>The Algonauts Project 2027 Challenge will launch on December 14, 2026.</strong> The challenge paper,
+                        <p><strong>The Algonauts Project 2027 challenge will launch on December 14, 2026.</strong> The challenge paper,
                         Development Kit and Development Phase data will be released at launch. <a href="#signup">Join our mailing
                         list</a> to be notified.</p>
                     </li>
                     <li>
                         <time datetime="2026-07">Jul 2026</time>
-                        <p>We announced the Algonauts Project 2027 Challenge, <em>How the Human Brain Makes Sense of Video
+                        <p>We announced the Algonauts Project 2027 challenge, <em>How the Human Brain Makes Sense of Video
                         Games</em>, in collaboration with the Courtois NeuroMod Project, concluding with a session at
                         the 2027 Cognitive Computational Neuroscience (CCN) conference in Edinburgh.</p>
                     </li>
@@ -195,14 +195,13 @@
     <section class="section" id="challenge">
         <div class="section-inner">
             <div class="section-title section-title--left">
-                <h2>The 2027 Challenge</h2>
+                <h2>The 2027 challenge</h2>
                 <p>From passive perception to active interaction</p>
             </div>
             <div class="challenge-grid">
                 <div class="prose">
-                    <p>In previous Algonauts challenges, participants built models that predicted brain responses to images in 2019, short videos in 2021, and images of natural scenes in 2023. In 2025, multimodal movies brought together vision, sound, and spoken language. As the stimuli became more complex, one thing stayed the same: subjects watched or listened without influencing what happened next.</p>
-                    <p>The 2027 challenge moves from passive perception to active interaction. During gameplay, what players see and hear guides their decisions and actions, and those actions shape what they see and hear next. In collaboration with the <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener">Courtois NeuroMod Project (CNeuroMod)</a>, we provide gameplay video, audio, controller actions and game event annotations aligned with human fMRI measurements. Teams use these data to predict brain activity during gameplay.</p>
-                    <p>For in-distribution (ID) testing, models predict responses to the <em>Super Mario Bros.</em> remake in <em>Super Mario All-Stars</em>, which preserves the original levels and basic actions. For out-of-distribution (OOD) testing, models predict responses to a separate set of hidden games. Only prediction accuracy on the OOD games determines the final ranking.</p>
+                    <p>In previous Algonauts challenges, participants built models that predicted brain responses to images of objects (2019), short videos of everyday actions (2021), and images of naturalistic scenes (2023). In 2025, multimodal movies brought together vision, sound, and spoken language. As the stimuli became more complex, one thing remained the same: subjects watched or listened without influencing what happened next.</p>
+                    <p>The 2027 challenge moves from passive perception to active interaction. During gameplay, what players see and hear guides their decisions and actions, and those actions shape what they see and hear next. In collaboration with the <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener">Courtois NeuroMod Project (CNeuroMod)</a>, we provide gameplay video, audio, controller actions, and game event annotations aligned with human fMRI measurements. Challenge participants use these data to train encoding models that predict fMRI responses during gameplay both in-distribution, and out-of-distribution.</p>
                     <div class="btn-row">
                         <a href="challenge.html" class="btn btn-primary">Challenge details &rarr;</a>
                     </div>
@@ -225,7 +224,7 @@
         <div class="section-inner">
             <div class="section-title">
                 <h2>Challenge resources</h2>
-                <p>The resources below will help you get started. First, request access to the challenge data. Then use the Development Kit to explore the challenge data and see how we trained the baseline model. Once you’re ready, you can submit your model’s predicted fMRI responses for the test data to Codabench.</p>
+                <p>The resources below will help you get started. First, request access to the challenge data. Then use the Development Kit to explore the challenge data and see how we trained the challenge baseline model. Once you’re ready, you can submit your model’s predicted fMRI responses for the test data through Codabench.</p>
             </div>
             <div class="res-grid">
                 <div class="res">
@@ -272,14 +271,14 @@
             <!-- Prizes -->
             <div class="prizes-col" id="prizes">
                 <h2 class="h2 col-title">Prizes</h2>
-                <p class="prize-grand"><strong>The Algonauts Challenge 2027 Grand Prize</strong> sponsored by
+                <p class="prize-grand"><strong>The Algonauts challenge 2027 Prizes</strong> are sponsored by
                 <a href="https://karavela.ai/en" target="_blank" rel="noopener">Karavela</a></p>
                 <ol class="podium">
                     <li class="pd pd--1"><span class="px-icon pd-medal" data-px="medal"></span><span class="pd-rank">1st<span class="sr-only"> place</span></span><span class="pd-amount">€7,500</span></li>
                     <li class="pd pd--2"><span class="px-icon pd-medal" data-px="medal"></span><span class="pd-rank">2nd<span class="sr-only"> place</span></span><span class="pd-amount">€4,500</span></li>
                     <li class="pd pd--3"><span class="px-icon pd-medal" data-px="medal"></span><span class="pd-rank">3rd<span class="sr-only"> place</span></span><span class="pd-amount">€3,000</span></li>
                 </ol>
-                <p class="prize-note">Each of the top three teams also receive €1,500 travel reimbursement and is invited to
+                <p class="prize-note">Each of the top three teams will also receive €1,500 travel reimbursement from hessian.AI to
                 present at CCN 2027.</p>
             </div>
         </div>
@@ -290,8 +289,8 @@
         <div class="section-inner two-col">
             <div>
                 <h2 class="h2 col-title">Cite</h2>
-                <p>If you use the resources provided for the Algonauts Project 2027 Challenge, please cite the following papers:</p>
-                <p class="cite">Bersch D, Gifford A, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G,
+                <p>If you use the resources provided by the Algonauts Project 2027 challenge, please cite the following papers:</p>
+                <p class="cite">Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G,
                 Cichy RM. The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.
                 <em>Preprint link to be added.</em></p>
                 <p class="cite">CNeuroMod publication. <em>To be added.</em></p>
@@ -300,7 +299,7 @@
                 <h2 class="h2 col-title">Contact</h2>
                 <p>For general inquiries about the Algonauts Project, please contact
                 <a href="mailto:algonauts.mit@gmail.com">algonauts.mit@gmail.com</a>.</p>
-                <p>For specific questions about the Algonauts Project 2027 Challenge, please use the
+                <p>For specific questions about the Algonauts Project 2027 challenge, please use the
                 <a href="#">Codabench Forum</a>.</p><!-- TODO -->
                 <p>To stay updated on present and future challenges, <a href="#signup">join our mailing list</a> or follow
                 us on <a href="https://bsky.app/profile/algonautsproject.bsky.social" target="_blank" rel="noopener">Bluesky</a>
@@ -363,13 +362,13 @@
                     <span class="team-photo"><img src="img/team/lune.jpeg" alt="Lune Bellec" loading="lazy"></span>
                     <span class="team-name">Lune Bellec</span><span class="team-aff">Université de Montréal</span>
                 </a>
-                <a href="https://www.ewi-psy.fu-berlin.de/en/einrichtungen/arbeitsbereiche/neural_dyn_of_vis_cog/index.html" target="_blank" rel="noopener" class="team-card">
-                    <span class="team-photo"><img src="img/team/radek.png" alt="Radoslaw Cichy" loading="lazy"></span>
-                    <span class="team-name">Radoslaw Cichy</span><span class="team-aff">Freie Universität Berlin</span>
-                </a>
                 <a href="http://www.cvai.cs.uni-frankfurt.de/" target="_blank" rel="noopener" class="team-card">
                     <span class="team-photo"><img src="img/team/gemma_new.png" alt="Gemma Roig" loading="lazy"></span>
                     <span class="team-name">Gemma Roig</span><span class="team-aff">Goethe University Frankfurt</span>
+                </a>
+                <a href="https://www.ewi-psy.fu-berlin.de/en/einrichtungen/arbeitsbereiche/neural_dyn_of_vis_cog/index.html" target="_blank" rel="noopener" class="team-card">
+                    <span class="team-photo"><img src="img/team/radek.png" alt="Radoslaw Cichy" loading="lazy"></span>
+                    <span class="team-name">Radoslaw Cichy</span><span class="team-aff">Freie Universität Berlin</span>
                 </a>
             </div>
 
@@ -380,7 +379,7 @@
                     <li><a class="org" href="https://www.uni-frankfurt.de/en" target="_blank" rel="noopener">
                         <span class="org-tile"><img class="org-goethe" src="img/initiatives/Goethe.png" alt="Goethe University Frankfurt" width="3840" height="2093" loading="lazy"></span>
                         <span class="org-name" aria-hidden="true">Goethe University Frankfurt</span></a></li>
-                    <li><a class="org" href="https://www.ewi-psy.fu-berlin.de/en/psychologie/arbeitsbereiche/neural_dyn_of_vis_cog/index.html" target="_blank" rel="noopener">
+                    <li><a class="org" href="https://www.fu-berlin.de/" target="_blank" rel="noopener">
                         <span class="org-tile"><img class="org-fu" src="img/initiatives/fu_berlin.png" alt="Freie Universität Berlin" width="736" height="314" loading="lazy"></span>
                         <span class="org-name" aria-hidden="true">Freie Universität Berlin</span></a></li>
                     <li><a class="org" href="https://hessian.ai/" target="_blank" rel="noopener">
@@ -434,18 +433,7 @@
     <footer class="footer">
         <div class="footer-inner">
             <div>
-                <ul class="footer-links">
-                    <li><a href="index.html">2027 Challenge</a></li>
-                    <li><a href="challenge.html">Challenge Details</a></li>
-                    <li><a href="data.html">Challenge Data</a></li>
-                    <li><a href="https://algonautsproject.com/2025/archive.html">Challenge Archive</a></li>
-                    <li><a href="https://algonautsproject.com/">algonautsproject.com</a></li>
-                </ul>
                 <p class="footer-copy">&copy; 2026 The Algonauts Project. All rights reserved.</p>
-            </div>
-            <div class="footer-partners">
-                <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener"><img src="img/CneuroMod.png" alt="CNeuroMod"></a>
-                <a href="http://2027.ccneuro.org/" target="_blank" rel="noopener"><img src="img/logos/ccn_logo.png" alt="CCN"></a>
             </div>
         </div>
     </footer>

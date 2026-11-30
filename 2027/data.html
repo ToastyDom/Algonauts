@@ -113,17 +113,16 @@
             <div>
             <ol class="num-list" style="margin-top:6px">
                 <li>Fill out the <a href="#">data access form</a>.</li><!-- TODO -->
-                <li>You receive the link to the repository with the <strong>challenge data</strong>, and to a tutorial
-                subset for one subject (<span class="subj">sub-01</span>) used by the Development Kit.</li>
+                <li>You receive the link to the repository with the full <strong>challenge data</strong>, and another link with a
+                subset of the challenge data used in the Development Kit.</li>
                 <li>Follow the <a href="challenge.html#baseline">Development Kit</a> to explore the tutorial data.</li>
             </ol>
             <!-- Optional external training data -->
             <p class="access-note" id="external-data"><strong>Optional external training data.</strong> Participants may
-            also train on external data, for example the CNeuroMod
+            additionally train their encoding models on external data, for example the CNeuroMod
             <a href="https://docs.cneuromod.ca/datasets/friends.html" target="_blank" rel="noopener">Friends</a> and
             <a href="https://docs.cneuromod.ca/datasets/movie10.html" target="_blank" rel="noopener">Movie10</a> datasets,
-            whose fMRI time series have also been extracted with the CNeuroMod 2026 atlas that defines the brain parcels used in this challenge. They are
-            not part of the official challenge training data or the in-distribution (ID) and out-of-distribution (OOD) test sets.</p>
+            whose fMRI time series have also been extracted with the CNeuroMod 2026 atlas that defines the brain parcels used in this challenge.</p>
             </div>
         </div>
     </section>
@@ -143,8 +142,8 @@
             <!-- Model training games -->
             <section class="games" id="training-games" aria-labelledby="games-title">
                 <h2 id="games-title">Model training games</h2>
-                <p class="games-intro">Across all recorded levels of the three model training games, we provide approximately 144 hours of gameplay and the corresponding fMRI responses. In Super Mario Bros. (SMB) and Super Mario Bros. 3 (SMB3), subjects navigate levels by running, jumping and avoiding or defeating enemies. Shinobi III combines platform navigation with ninja combat.</p>
-                <p class="games-intro">The counts below include attempts across all subjects. An attempt starts when a subject plays a level from the beginning. An attempt can span several lives. Restarting the level from the beginning counts as a new attempt.</p>
+                <p class="games-intro">Across all recorded levels of the three model training games, we provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses. In Super Mario Bros. (SMB) and Super Mario Bros. 3 (SMB3), subjects navigate levels by running, jumping and avoiding or defeating enemies. Shinobi III combines platform navigation with ninja combat.</p>
+                <p class="games-intro">The counts below include attempts across all subjects. An attempt starts when a subject plays a level from the beginning, and can span several lives. Restarting the level from the beginning counts as a new attempt.</p>
                 <ul class="catalog">
                     <li class="cat-item">
                         <div class="cat-shot"><img src="img/games/cat_mario_w1l1.png" alt="Super Mario Bros. gameplay in World 1-1: Mario stands on a row of bricks and ? blocks, a Goomba walks below" width="672" height="378" loading="lazy"></div>
@@ -172,7 +171,7 @@
                     <div class="tg-title"><h3>Super Mario All-Stars</h3>
                     <p class="cat-meta"><span>22 levels</span> · <span>1,212 attempts</span></p></div>
                     <div class="tg-text">
-                        <p>For ID testing, we use the visually enhanced remake of Super Mario Bros. from Super Mario All-Stars, a collection of four Mario remakes. This remake preserves the original levels and basic actions. We release gameplay data for all 22 recorded levels, comprising approximately 30 hours across subjects, and keep the corresponding fMRI responses hidden.</p>
+                        <p>For ID testing, we use the visually enhanced remake of Super Mario Bros. from Super Mario All-Stars, a collection of four Mario remakes. This remake preserves the original levels and basic actions. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.</p>
                     </div>
                 </section>
 
@@ -183,10 +182,10 @@
                     <div class="tg-title"><h3>Hidden games</h3>
                     <p class="cat-meta">Revealed at the start of the Generalization Phase</p></div>
                     <div class="tg-text">
-                        <p>The Generalization Phase tests out-of-distribution (OOD) generalization to games that are kept hidden
-                        until then. We provide approximately two hours of gameplay data per subject, with the same gameplay data
-                        modalities, and keep the corresponding fMRI responses hidden. Performance on these games determines the
-                        final ranking.</p>
+                        <p>The Generalization Phase tests the encoding models’ generalization to out-of-distribution (OOD) games. We
+                        provide approximately two hours of gameplay data per subject, with the same gameplay data modalities, and
+                        keep the corresponding fMRI responses hidden. Model performance on these games determines the final
+                        challenge ranking.</p>
                     </div>
                 </section>
             </div>
@@ -195,18 +194,21 @@
             <div class="block-rule coverage-wrap" id="subjects">
                 <div class="prose">
                     <h2>Subjects</h2>
-                    <p>Subject coverage differs across games. All five subjects have recordings for the three Mario games. Three of them (sub-01, sub-02 and sub-06) also have recordings for Shinobi III. Both the ID and OOD test sets include all five subjects.</p>
+                    <p>Subject coverage differs across games. All five subjects have recordings for the three Mario games. Three of them (sub-01, sub-02 and sub-06) also have recordings for Shinobi III. All have recordings for both the ID and OOD test games.</p>
                 </div>
                 <div class="table-wrap">
                     <table class="coverage">
                         <caption class="sr-only">Available game recordings for each subject</caption>
-                        <thead><tr><th></th><th scope="col">SMB</th><th scope="col">SMB3</th><th scope="col">Shinobi III</th><th scope="col" class="c-gap">All-Stars</th></tr></thead>
+                        <thead>
+                            <tr class="cov-group"><th></th><th scope="colgroup" colspan="3">Model training</th><th scope="colgroup" class="c-gap">ID test</th><th scope="colgroup" class="c-gap">OOD test</th></tr>
+                            <tr><th></th><th scope="col">SMB</th><th scope="col">SMB3</th><th scope="col">Shinobi III</th><th scope="col" class="c-gap">All-Stars</th><th scope="col" class="c-gap">Hidden</th></tr>
+                        </thead>
                         <tbody>
-                            <tr><th scope="row">sub-01</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
-                            <tr><th scope="row">sub-02</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
-                            <tr><th scope="row">sub-03</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td><span class="sr-only">not recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
-                            <tr><th scope="row">sub-05</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td><span class="sr-only">not recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
-                            <tr><th scope="row">sub-06</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
+                            <tr><th scope="row">sub-01</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
+                            <tr><th scope="row">sub-02</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
+                            <tr><th scope="row">sub-03</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td><span class="sr-only">not recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
+                            <tr><th scope="row">sub-05</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td><span class="sr-only">not recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
+                            <tr><th scope="row">sub-06</th><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td><td class="on c-gap"><span class="sr-only">recorded</span></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -247,14 +249,11 @@
                 <dt>Video and audio</dt>
                 <dd>Each <code>.mp4</code> file contains the video and audio from one continuous stretch of play, called a repetition. See <code>ANNOTATIONS.md</code> in each game’s <code>gamelogs/</code> folder for its frame rate. In the events table, <code>LevelStarted</code> marks the start of a level attempt. In <em>Super Mario Bros. 3</em>, each recording covers one life, so an attempt can span several recordings. <code>LevelRestarted</code> marks the start of the next life after the player dies.</dd>
                 <dt>Controller actions</dt>
-                <dd>The events table records button presses and holds, including directional inputs. For example, <code>Action/Jump</code> marks a press of the jump button, and its duration gives the time the button was held.</dd>
+                <dd>The events table records button presses and holds, including directional inputs. For example, <code>Action/Jump</code> marks a press of the jump button, and its duration gives the time the button was held for.</dd>
                 <dt>Game events</dt>
-                <dd>Annotations describe what happened during play, such as <code>ItemCollected/Coin</code>, <code>EnemyDefeated/Stomp/Goomba</code>, <code>PlayerDamaged</code> or <code>LevelCompleted</code>. Across the four games there are 258 distinct game event labels, excluding controller actions and <code>Repetition</code> markers. Each game’s <code>task-&lt;game&gt;_events.json</code> describes its labels.</dd>
+                <dd>Annotations describe what happened during play, such as <code>ItemCollected/Coin</code>, <code>EnemyDefeated/Stomp/Goomba</code>, <code>PlayerDamaged</code> or <code>LevelCompleted</code>. Across the four games there are 258 distinct game event labels, excluding controller actions and <code>Repetition</code> markers. Each game’s <code>task-&lt;game&gt;_events.json</code> file describes its labels.</dd>
                 <dt>Timing</dt>
-                <dd>
-                    <p>The fMRI scanner records continuously during a run, and a run can contain several gameplay videos. Each event therefore has two timestamps, both in seconds. Use <code>onset</code> to find the event in the fMRI run, measured from the start of the run. Use <code>onset_in_video</code> to find the same event in the gameplay video, measured from the start of that video.</p>
-                    For a recorded repetition, the <code>Repetition</code> row tells you where the video starts in the run, how long it lasts, and which file to open (<code>stim_file</code>). Frame numbers also count from the start of that video.
-                </dd>
+                <dd>The fMRI scanner records continuously during a run, which can include several gameplay videos. The run has one continuous timeline, while each video starts at zero. Each event therefore has two timestamps, both in seconds: <code>onset</code> tells you how far into the fMRI run the event begins, and <code>onset_in_video</code> tells you how far into the corresponding gameplay video it begins. For each recorded repetition, the <code>Repetition</code> row links the two timelines. Its <code>onset</code> gives the video’s start time within the run, <code>duration</code> gives its length, and <code>stim_file</code> gives the path to the <code>.mp4</code> file containing the video and audio. Frame numbers are counted from the start of that video.</dd>
             </dl>
             <div class="prose">
             </div>
@@ -280,21 +279,21 @@
                         <figcaption><b>B</b> In the air after a Jump press<span class="fr">frame 565</span></figcaption>
                     </figure></li>
                     <li><figure style="margin:0">
-                        <img src="img/example/frame_586.png" alt="Frame C: Mario lands on the Goomba" width="480" height="270" loading="lazy">
-                        <figcaption><b>C</b> EnemyDefeated/Stomp/Goomba<span class="fr">frame 586</span></figcaption>
+                        <img src="img/example/frame_589.png" alt="Frame C: Mario bounces off the flattened Goomba, 100 points appear above him" width="480" height="270" loading="lazy">
+                        <figcaption><b>C</b> EnemyDefeated/Stomp/Goomba<span class="fr">frame 589</span></figcaption>
                     </figure></li>
                 </ul>
 
 <!-- Timeline: wide and narrow versions -->
 <svg class="ex-timeline ex-timeline--wide" viewBox="0 0 640 218" role="img" aria-labelledby="ex-tl-title ex-tl-desc">
 <title id="ex-tl-title">Annotations around the first Goomba stomp</title>
-<desc id="ex-tl-desc">Timeline from 8.3 to 10.2 seconds into the recording. Run is held from 8.517 seconds and Right from 8.617 seconds, both beyond the displayed interval. Jump is held from 9.033 to 9.366 seconds. The Goomba is on screen until 10.133 seconds. Frames A, B and C are at 8.917, 9.417 and 9.767 seconds. The stomp is annotated at frame C.</desc>
+<desc id="ex-tl-desc">Timeline from 8.3 to 10.2 seconds into the recording. Run is held from 8.517 seconds and Right from 8.617 seconds, both beyond the displayed interval. Jump is held from 9.033 to 9.366 seconds. The Goomba is on screen until 10.133 seconds. Frames A, B and C are at 8.917, 9.417 and 9.817 seconds. The stomp is annotated at 9.767 seconds, three frames before frame C.</desc>
 <line class="mk" x1="336.2" y1="18" x2="336.2" y2="184"/>
 <text class="mk-l" x="336.2" y="13" text-anchor="middle">A</text>
 <line class="mk" x1="449.9" y1="18" x2="449.9" y2="184"/>
 <text class="mk-l" x="449.9" y="13" text-anchor="middle">B</text>
-<line class="mk" x1="529.5" y1="18" x2="529.5" y2="184"/>
-<text class="mk-l" x="529.5" y="13" text-anchor="middle">C</text>
+<line class="mk" x1="540.8" y1="18" x2="540.8" y2="184"/>
+<text class="mk-l" x="540.8" y="13" text-anchor="middle">C</text>
 <text class="lab" x="0" y="49">Action/Right</text>
 <line class="track" x1="196" y1="45" x2="628" y2="45"/>
 <rect class="action" x="268.1" y="39" width="359.9" height="12"/>
@@ -324,13 +323,13 @@
 </svg>
 <svg class="ex-timeline ex-timeline--narrow" viewBox="0 0 360 250" role="img" aria-labelledby="ex-tl-title-n ex-tl-desc-n">
 <title id="ex-tl-title-n">Annotations around the first Goomba stomp</title>
-<desc id="ex-tl-desc-n">Timeline from 8.3 to 10.2 seconds into the recording. Run is held from 8.517 seconds and Right from 8.617 seconds, both beyond the displayed interval. Jump is held from 9.033 to 9.366 seconds. The Goomba is on screen until 10.133 seconds. Frames A, B and C are at 8.917, 9.417 and 9.767 seconds. The stomp is annotated at frame C.</desc>
+<desc id="ex-tl-desc-n">Timeline from 8.3 to 10.2 seconds into the recording. Run is held from 8.517 seconds and Right from 8.617 seconds, both beyond the displayed interval. Jump is held from 9.033 to 9.366 seconds. The Goomba is on screen until 10.133 seconds. Frames A, B and C are at 8.917, 9.417 and 9.817 seconds. The stomp is annotated at 9.767 seconds, three frames before frame C.</desc>
 <line class="mk" x1="119.1" y1="18" x2="119.1" y2="218"/>
 <text class="mk-l" x="119.1" y="13" text-anchor="middle">A</text>
 <line class="mk" x1="207.5" y1="18" x2="207.5" y2="218"/>
 <text class="mk-l" x="207.5" y="13" text-anchor="middle">B</text>
-<line class="mk" x1="269.4" y1="18" x2="269.4" y2="218"/>
-<text class="mk-l" x="269.4" y="13" text-anchor="middle">C</text>
+<line class="mk" x1="278.2" y1="18" x2="278.2" y2="218"/>
+<text class="mk-l" x="278.2" y="13" text-anchor="middle">C</text>
 <text class="lab" x="10" y="36">Action/Right</text>
 <line class="track" x1="10" y1="50" x2="346" y2="50"/>
 <rect class="action" x="66.1" y="44" width="279.9" height="12"/>
@@ -393,16 +392,16 @@
             <div class="prose">
                 <h2>fMRI responses</h2>
                 <p>We provide whole-brain functional magnetic resonance imaging (fMRI) responses recorded while subjects played video games. The blood-oxygen-level-dependent (BOLD) signal measures brain activity indirectly through changes in blood oxygenation. After a brief neural event, the hemodynamic response typically peaks about 5–6 seconds later.</p>
-                <p>Each fMRI run is recorded continuously and can contain several gameplay videos. For the three training games, participants can use the timestamps in the events table to align each gameplay recording with its fMRI time series. For ID and OOD testing, we release the gameplay data and keep the corresponding fMRI responses hidden.</p>
-                <p>The <a href="https://docs.cneuromod.ca/contents/timeseries.html#code" target="_blank" rel="noopener">CNeuroMod time series extraction pipeline</a> uses BOLD images preprocessed with fMRIPrep in MNI152NLin2009cAsym space. Denoising includes a cosine high-pass filter and regression of 24 motion parameters, the mean white matter and cerebrospinal fluid signals, and the global signal. The voxel signals are smoothed with a 5 mm full width at half maximum (FWHM) kernel. Within each run, each voxel’s time series is then z-scored before the signals are averaged within each of the 1,134 brain parcels. The resulting parcel time series have a mean of approximately zero within each run, but their standard deviations can differ from one.</p>
+                <p>Each fMRI run is a continuous recording that can contain several gameplay videos. For the three training games, participants can use the timestamps in the events table to align each gameplay recording with its fMRI time series. For ID and OOD testing, we release the gameplay data and keep the corresponding fMRI responses hidden.</p>
+                <p>The <a href="https://docs.cneuromod.ca/contents/timeseries.html#code" target="_blank" rel="noopener">CNeuroMod time series extraction pipeline</a> uses fMRI BOLD signal preprocessed with fMRIPrep in MNI152NLin2009cAsym space, and consists of several steps. Denoising includes a cosine high-pass filter and regression of 24 motion parameters, the mean white matter and cerebrospinal fluid signals, and the global signal. The voxel signals are smoothed with a 5 mm full width at half maximum (FWHM) kernel. Within each run, each voxel’s time series is then <em class="stat">z</em>-scored before the voxel-signals are averaged within each of the 1,134 brain parcels. The resulting parcel time series have a mean of approximately zero within each run, but their standard deviations can differ from one.</p>
             </div>
             <dl class="dl block">
-                <dt>Format</dt><dd>One HDF5 (<code>.h5</code>) file per subject and training game for which recordings are available, with one <code>float32</code> array per fMRI run.</dd>
+                <dt>Format</dt><dd>One HDF5 (<code>.h5</code>) file per subject and training game, with one <code>float32</code> array per fMRI run.</dd>
                 <dt>Run array</dt><dd>Shape <code>(N, 1134)</code>, where N is the number of time points in the run. Each row contains one BOLD response value per parcel. The interval between rows is the repetition time (TR), 1.49 seconds.</dd>
                 <dt>Atlas</dt><dd>The <a href="https://docs.cneuromod.ca/contents/timeseries.html#file-details" target="_blank" rel="noopener">CNeuroMod 2026 atlas</a> combines 996 cortical parcels from Schaefer 1000 (7 networks), 50 subcortical parcels from Tian S3, and 88 cerebellar parcels from Nettekoven Asym 128. Time series were extracted using each subject’s grey-matter-masked version of the atlas, available in <code>atlases/</code>.</dd>
             </dl>
             <div class="prose">
-                <p>To identify the brain region represented by a column, find the corresponding label in the sorted positive labels of the subject’s atlas, then look up that label in the parcel table’s <code>index</code> column.</p>
+                <p>To identify the brain region represented by a given column (i.e., parcel), look up the corresponding row in the parcel table.</p>
             </div>
         </div>
     </section>
@@ -411,8 +410,11 @@
     <section class="panel" id="files" role="tabpanel" aria-labelledby="tab-files">
         <div class="panel-inner">
             <h2>File structure</h2>
-            <p class="prose">Within each scanning session, <code>game_events/</code> holds one events table per run. The <code>game_replays/</code> folder contains one video per recorded repetition. Alongside each video, <code>_summary.json</code> gives summary statistics such as duration, score and lives lost. The <code>_lowlevel.npy</code> file contains per-frame luminance, optical flow and audio envelope.</p>
-            <p class="prose">For the model training games, <code>fmri/</code> contains the corresponding brain responses. In the example below, <code>sub-01</code> identifies the subject and <code>ses-001</code> identifies the scanning session.</p>
+            <p class="prose">The top-level <code>README.md</code> gives an overview of the challenge data. The repository contains one folder per game (<code>mario/</code>, <code>mario3/</code>, <code>shinobi/</code> and <code>mariostars/</code>) and a shared <code>atlases/</code> folder.</p>
+            <p class="prose">Each game folder contains the gameplay data in <code>gamelogs/</code>, and the corresponding fMRI responses are in <code>fmri/</code>. The Super Mario All-Stars folder (<code>mariostars/</code>) contains only <code>gamelogs/</code> because its fMRI responses remain hidden for ID testing.</p>
+            <p class="prose">Within <code>gamelogs/</code>, the <code>task-&lt;game&gt;_events.json</code> file describes the game’s event labels. The recordings and annotations are organized by subject and scanning session. In the example below, <code>sub-01</code> identifies the subject and <code>ses-001</code> identifies the session.</p>
+            <p class="prose">Each session has two folders. <code>game_events/</code> contains one events table per run, and <code>game_replays/</code> contains one gameplay video (<code>*_recording.mp4</code>) per recorded repetition. Alongside each video, <code>*_summary.json</code> gives summary statistics such as duration, score and lives lost, and <code>*_lowlevel.npy</code> contains per-frame luminance, optical flow and audio envelope.</p>
+            <p class="prose">The shared <code>atlases/</code> folder contains the CNeuroMod 2026 atlas in MNI152NLin2009cAsym space, the grey-matter-masked atlas used for each subject, and a parcel table that maps label values to brain region names.</p>
 <pre class="codeblock">algonauts_2027.competitors/
 ├── README.md
 ├── <span class="h">mario/</span>
@@ -434,8 +436,8 @@
 
             <div class="prose block">
                 <h2>License</h2>
-                <p>The data were collected and curated by the Courtois NeuroMod Project. Subjects who chose to openly share
-                their data did so under a <a href="https://creativecommons.org/public-domain/cc0/" target="_blank" rel="noopener">Creative
+                <p>The data were collected and curated by the Courtois NeuroMod Project. Subjects chose to openly share
+                their data under a <a href="https://creativecommons.org/public-domain/cc0/" target="_blank" rel="noopener">Creative
                 Commons CC0 license</a>; third-party video game material remains subject to its original copyright. See the
                 dataset READMEs and <a href="https://docs.cneuromod.ca/contents/license.html" target="_blank" rel="noopener">CNeuroMod’s
                 licensing documentation</a> for details.</p>
