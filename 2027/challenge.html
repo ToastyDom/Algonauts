@@ -173,7 +173,7 @@
                 <strong>(A-B)</strong> Challenge participants receive gameplay data in the form of video, audio, controller actions, and game events from four challenge games: <em>Super Mario Bros.</em> (SMB), <em>Super Mario All-Stars</em>, <em>Super Mario Bros. 3</em> (SMB3), and <em>Shinobi III: Return of the Ninja Master</em>.
                 <strong>(C)</strong> This data serves as input to encoding models that predict fMRI responses across 1,134 brain parcels.
                 <strong>(D)</strong> During the challenge Development Phase, models are trained on released fMRI data from SMB, SMB3, and Shinobi III, and tested on all recorded levels from <em>Super Mario All-Stars</em> for in-distribution (ID) generalization. The brain maps show the prediction accuracy of the challenge baseline model on the ID test data, measured as Pearson's <em class="stat">r</em> for each brain parcel and averaged across the five test subjects.
-                <strong>(E)</strong> During the Generalization Phase, models are tested on out-of-distribution (OOD) games for OOD generalization, with performance determining the final challenge ranking. All gameplay data are released for both ID and OOD test sets, while the corresponding fMRI responses remain hidden.
+                <strong>(E)</strong> During the Generalization Phase, models are tested on out-of-distribution (OOD) games for OOD generalization, with performance determining the final challenge ranking. <strong>(D,E)</strong> All gameplay data are released for both ID and OOD test sets, while the corresponding fMRI responses remain hidden.
                 <strong>(F)</strong> During the Post-Challenge Phase, both ID and OOD testing continue as public benchmarks.</figcaption>
             </figure>
 
@@ -210,7 +210,7 @@
                 This remake preserves the original levels and basic
                 actions. We release approximately 4 to 8 hours of gameplay data per subject across all 22 recorded levels. The corresponding fMRI responses remain hidden. Challenge participants <a href="#submission">submit predicted fMRI responses</a> for the ID game to Codabench, where they are scored against the hidden responses (see <a href="#evaluation">Evaluation and submission</a>). Participants can use the ID scores to compare model variants during this phase.</p>
                 <h3>Generalization Phase <span class="muted">(1 week)</span></h3>
-                <p><strong>OOD testing.</strong> At the start of this phase, we will reveal the <a href="data.html#ood-games">OOD games</a> and release approximately two hours of gameplay data per test subject. We provide the same gameplay data modalities as during the Development Phase and keep the corresponding fMRI responses hidden. To limit game-specific preparation, we will withhold the game identities until this phase begins. Challenge participants submit predicted fMRI responses for the OOD games to Codabench, where they are scored against the hidden responses. The resulting OOD generalization scores will determine the final challenge ranking.</p>
+                <p><strong>OOD testing.</strong> At the start of this phase, we will reveal the <a href="data.html#ood-games">OOD games</a> and release approximately 2 hours of gameplay data per test subject. We provide the same gameplay data modalities as during the Development Phase and keep the corresponding fMRI responses hidden. To limit game-specific preparation, we will withhold the game identities until this phase begins. Challenge participants submit predicted fMRI responses for the OOD games to Codabench, where they are scored against the hidden responses. The resulting OOD generalization scores will determine the final challenge ranking.</p>
                 <h3>Post-Challenge Phase <span class="muted">(indefinite)</span></h3>
                 <p>Following the competitive phases, the ID and OOD generalization tests remain open as public benchmarks. Participants can submit predictions for the same ID and OOD test gameplay data to compare future encoding models with submissions from the official challenge. The corresponding fMRI responses remain hidden.</p>
             </div>
@@ -222,14 +222,14 @@
         <div class="panel-inner">
         <div class="prose">
             <h2>Evaluation and submission</h2>
-            <p>Codabench automatically evaluates model predictions by comparing the predicted fMRI time series with the corresponding withheld measurements. ID testing uses all recorded levels from Super Mario All-Stars, comprising approximately 4 to 8 hours of gameplay per subject. OOD testing uses approximately two hours of gameplay per subject. Both test sets contain data from <span class="subj">sub-01</span>, <span class="subj">sub-02</span>, <span class="subj">sub-03</span>, <span class="subj">sub-05</span> and <span class="subj">sub-06</span>.</p>
-            <p>For each subject and game, the predicted and measured fMRI time series are concatenated across all corresponding gameplay videos in the test set. The first six fMRI samples of each gameplay video are not scored. Pearson’s correlation coefficient (<em class="stat">r</em>) is then calculated between the predicted and measured sequences separately for each of the 1,134 brain parcels.</p>
+            <p>Codabench automatically evaluates model predictions by comparing the predicted fMRI time series with the corresponding withheld measurements. ID testing uses all recorded levels from Super Mario All-Stars, comprising approximately 4 to 8 hours of gameplay per subject. OOD testing uses approximately 2 hours of gameplay per subject. Both test sets contain data from <span class="subj">sub-01</span>, <span class="subj">sub-02</span>, <span class="subj">sub-03</span>, <span class="subj">sub-05</span> and <span class="subj">sub-06</span>.</p>
+            <p>Because the blood-oxygen-level-dependent (BOLD) response is delayed, the first six fMRI samples (six TRs) of each gameplay video can reflect activity before the video began. Codabench therefore excludes these samples from scoring. For each subject and game, the remaining predicted and measured fMRI time series are concatenated across all corresponding gameplay videos in the test set. Pearson’s correlation coefficient (<em class="stat">r</em>) is then calculated between the predicted and measured sequences separately for each of the 1,134 brain parcels.</p>
             <p>The parcel correlations are averaged to obtain one score per subject and game. For the OOD test set, which contains multiple games, game scores are averaged within each subject, weighting games equally. The scores are finally averaged across subjects to obtain a single prediction accuracy score per submission. The ID scores determine submission rankings on the public leaderboard during the Development Phase, whereas the OOD scores determine the final challenge ranking.</p>
 
             <div class="block" id="submission">
                 <h3>Prepare a submission</h3>
                 <p>For each of the five test subjects, you will submit predicted fMRI responses for the Super Mario All-Stars gameplay recordings during the Development Phase and for the OOD gameplay recordings during the Generalization Phase.</p>
-                <p>For each recording, we will provide timing information indicating when to predict a response. At each of those times, you will predict one fMRI response value for each of the 1,134 brain parcels. For example, if the file lists 36 time points for a recording, your predictions for that recording will have 36 rows in chronological order and 1,134 columns, one per parcel.</p>
+                <p>We will provide a submission template that lists the number of fMRI time points for each recording. For the ID test game Super Mario All-Stars, you can find the template at <code>algonauts_2027.competitors/<wbr>mariostars/<wbr>fmri/<wbr>submission_template.tsv</code>. The time points are spaced 1.49 seconds apart. At each time point, you will predict one fMRI response value for each of the 1,134 brain parcels. For example, if the template lists 36 time points for a recording, your predictions for that recording will have 36 rows in chronological order and 1,134 columns, one per parcel.</p>
                 <p>The <a href="#">challenge submission section of the Development Kit</a><!-- TODO: direct link to the notebook's "Challenge submission" section --> will show how to use the timing information and how to format your predictions before uploading them to Codabench.</p>
                 <div class="btn-row submit-action">
                     <a href="#" class="btn btn-primary">Submit on Codabench</a><!-- TODO: Codabench link -->
@@ -238,7 +238,7 @@
 
             <div class="block aside-note" id="validate">
                 <h3>Validate before submitting <span class="muted">(optional)</span></h3>
-                <p>Before submitting your predictions, you can check cross-game generalization by dividing the released model training data by game. For example, train your model on Super Mario Bros. and Super Mario Bros. 3, then compare its predictions for Shinobi III with the recorded fMRI responses. This tests how well the model generalizes to a game with different sensory content, actions and game events. This validation split is available for <span class="subj">sub-01</span>, <span class="subj">sub-02</span> and <span class="subj">sub-06</span>, who have recordings from all three games.</p>
+                <p>Before submitting your predictions, you can assess your model’s cross-game generalization by dividing the released model training data by game. For example, you can train your model on Super Mario Bros. and Super Mario Bros. 3, and then assess its prediction accuracy on Shinobi III. This tests how well the model generalizes to a game with different sensory content, actions and game events. This cross-game generalization is only possible for <span class="subj">sub-01</span>, <span class="subj">sub-02</span> and <span class="subj">sub-06</span> (since the other subjects do not have fMRI recordings for Shinobi).</p>
             </div>
         </div>
         </div>
@@ -293,28 +293,11 @@
                         <tbody>
                             <tr><td>Video</td><td>Activations from the final pooling layer of the pretrained Slow R50 video network, projected onto the first 100 principal components.</td></tr>
                             <tr><td>Audio</td><td>Mel-frequency cepstral coefficients (MFCCs), averaged within each TR and projected onto the first 10 principal components.</td></tr>
-                            <tr><td>Controller actions</td><td>Fraction of each TR for which each controller action is held, using eight action labels.</td></tr>
-                            <tr><td>Game events</td><td>A 384-dimensional embedding represents each event description. Within each TR, the model sums the embeddings weighted by the fraction of the TR each event was active (1 for an instantaneous event that occurred) and appends the sum of these weights as the 385th feature.</td></tr>
+                            <tr><td>Controller actions</td><td>Fraction of each TR for which each controller action is held, using 8 action labels.</td></tr>
+                            <tr><td>Game events</td><td>A 384-dimensional embedding represents each event description. Within each TR, the model sums the embeddings weighted by the fraction of the TR each event was active for (1 for an instantaneous event such as <code>Item_collected/Coin</code>), and appends the sum of these weights as the 385th feature.</td></tr>
                         </tbody>
                     </table>
                 </div>
-            </div>
-
-            <div class="block prose">
-                <h2>Encoding models for fMRI prediction</h2>
-                <p>In the 2027 challenge, we leave it up to the challenge participants to determine the approach to predict brain responses (see <a href="#rules">Rules</a>).
-                As an example, we describe one common approach called linearizing encoding
-                (<a href="https://doi.org/10.1146/annurev.neuro.29.051605.113024" target="_blank" rel="noopener">Wu et al., 2006</a>;
-                <a href="https://doi.org/10.1038/nature06713" target="_blank" rel="noopener">Kay et al., 2008</a>;
-                <a href="https://doi.org/10.1016/j.neuroimage.2010.07.073" target="_blank" rel="noopener">Naselaris et al., 2011</a>;
-                <a href="https://doi.org/10.1038/nn.4244" target="_blank" rel="noopener">Yamins &amp; DiCarlo, 2016</a>;
-                <a href="https://doi.org/10.1016/j.conb.2019.04.002" target="_blank" rel="noopener">Kriegeskorte &amp; Douglas, 2019</a>),
-                where the response of each brain parcel is independently predicted from features extracted by a computational model, typically using linear regression.</p>
-                <ol class="num-list">
-                    <li><strong>Feature extraction.</strong> Convert gameplay video, audio, controller actions and game event annotations from the model training games into numerical features. The features of a given model are interpreted as a hypothesis about the features that the brain uses to represent the gameplay.</li>
-                    <li><strong>Model training.</strong> Use the paired gameplay features and measured fMRI responses to fit a linear mapping for each brain parcel. Each parcel’s response is modeled as a weighted combination of multiple features. The challenge baseline model uses ridge regression.</li>
-                    <li><strong>Model testing.</strong> Apply the trained mapping to features from the test gameplay data to predict the corresponding fMRI responses. If the computational model is a suitable model of the brain, its predictions will fit the recorded data well.</li>
-                </ol>
             </div>
         </div>
     </section>
