@@ -134,7 +134,7 @@
                 <h2>Challenge overview</h2>
                 <p>Challenge participants train encoding models that predict human fMRI responses during gameplay and that generalize across games. In collaboration with the <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener">Courtois NeuroMod Project (CNeuroMod)</a>, we provide the following resources:</p>
                 <ul>
-                    <li>Gameplay data from three <a href="data.html#training-games">model training games</a>: Super Mario Bros., Super Mario Bros. 3, and Shinobi III: Return of the Ninja Master. The recordings include video, audio, controller actions, and game event annotations.</li>
+                    <li>Gameplay data from three <a href="data.html#training-games">model training games</a>: Super Mario Bros., Super Mario Bros. 3, and Shinobi III: Return of the Ninja Master. The gameplay data include video, audio, controller actions, and game event annotations.</li>
                     <li>Brain responses recorded with functional magnetic resonance imaging (fMRI) while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels.</li>
                     <li>A <a href="#baseline">Development Kit</a> and video tutorial showing how to explore the data, train the challenge baseline encoding model, and prepare a submission.</li>
                 </ul>
@@ -228,8 +228,8 @@
 
             <div class="block" id="submission">
                 <h3>Prepare a submission</h3>
-                <p>For each of the five test subjects, you will submit predicted fMRI responses for the Super Mario All-Stars gameplay recordings during the Development Phase and for the OOD gameplay recordings during the Generalization Phase.</p>
-                <p>We will provide a submission template that lists the number of fMRI time points for each recording. For the ID test game Super Mario All-Stars, you can find the template at <code>algonauts_2027.competitors/<wbr>mariostars/<wbr>fmri/<wbr>submission_template.tsv</code>. The time points are spaced 1.49 seconds apart. At each time point, you will predict one fMRI response value for each of the 1,134 brain parcels. For example, if the template lists 36 time points for a recording, your predictions for that recording will have 36 rows in chronological order and 1,134 columns, one per parcel.</p>
+                <p>For each of the five test subjects, you will submit predicted fMRI responses for the Super Mario All-Stars gameplay data during the Development Phase and for the OOD gameplay data during the Generalization Phase.</p>
+                <p>We will provide a submission template that lists the number of fMRI time points for each gameplay video. For the ID test game Super Mario All-Stars, you can find the template at <code>algonauts_2027.competitors/<wbr>mariostars/<wbr>fmri/<wbr>submission_template.tsv</code>. The time points are spaced 1.49 seconds apart. At each time point, you will predict one fMRI response value for each of the 1,134 brain parcels. For example, if the template lists 36 time points for a gameplay video, your predictions for that video will have 36 rows in chronological order and 1,134 columns, one per parcel.</p>
                 <p>The <a href="#">challenge submission section of the Development Kit</a><!-- TODO: direct link to the notebook's "Challenge submission" section --> will show how to use the timing information and how to format your predictions before uploading them to Codabench.</p>
                 <div class="btn-row submit-action">
                     <a href="#" class="btn btn-primary">Submit on Codabench</a><!-- TODO: Codabench link -->
@@ -238,7 +238,7 @@
 
             <div class="block aside-note" id="validate">
                 <h3>Validate before submitting <span class="muted">(optional)</span></h3>
-                <p>Before submitting your predictions, you can assess your model’s cross-game generalization by dividing the released model training data by game. For example, you can train your model on Super Mario Bros. and Super Mario Bros. 3, and then assess its prediction accuracy on Shinobi III. This tests how well the model generalizes to a game with different sensory content, actions and game events. This cross-game generalization is only possible for <span class="subj">sub-01</span>, <span class="subj">sub-02</span> and <span class="subj">sub-06</span> (since the other subjects do not have fMRI recordings for Shinobi).</p>
+                <p>Before submitting your predictions, you can assess your model’s cross-game generalization by dividing the released model training data by game. For example, you can train your model on Super Mario Bros. and Super Mario Bros. 3, and then assess its prediction accuracy on Shinobi III. This tests how well the model generalizes to a game with different sensory content, actions and game events. This cross-game generalization is only possible for <span class="subj">sub-01</span>, <span class="subj">sub-02</span> and <span class="subj">sub-06</span> (since the other subjects do not have fMRI responses for Shinobi).</p>
             </div>
         </div>
         </div>
@@ -271,7 +271,7 @@
             </div>
             <ol class="num-list">
                 <li><strong>Setup:</strong> Install the required libraries and access the tutorial data.</li>
-                <li><strong>Data familiarization:</strong> Explore the gameplay recordings, controller actions and game events alongside the corresponding fMRI responses.</li>
+                <li><strong>Data familiarization:</strong> Explore the gameplay videos, controller actions and game events alongside the corresponding fMRI responses.</li>
                 <li><strong>Feature extraction:</strong> Convert gameplay video, audio, controller actions and game event annotations into model features.</li>
                 <li><strong>Encoding model training:</strong> Train the challenge baseline model to predict fMRI responses from gameplay features, then compare its predictions with the measured responses.</li>
                 <li><strong>Challenge submission:</strong> Prepare and format your predicted fMRI responses before uploading them to Codabench.</li>

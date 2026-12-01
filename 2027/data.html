@@ -108,7 +108,7 @@
                 <h2 class="h2" style="margin-bottom:14px">Access the data</h2>
                 <p>The challenge data are collected and curated by the
                 <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener">Courtois NeuroMod Project</a>.
-                The documentation in each game’s <code>gamelogs/</code> folder explains the annotations, replay files and game-specific details. See the <a href="#files">file structure</a> for the layout of the gameplay and fMRI data.</p>
+                The documentation in each game’s <code>gamelogs/</code> folder explains the annotations, gameplay videos and game-specific details. See the <a href="#files">file structure</a> for the layout of the gameplay and fMRI data.</p>
             </div>
             <div>
             <ol class="num-list" style="margin-top:6px">
@@ -143,7 +143,7 @@
             <section class="games" id="training-games" aria-labelledby="games-title">
                 <h2 id="games-title">Model training games</h2>
                 <p class="games-intro">Across all recorded levels of the three model training games, we provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses. In Super Mario Bros. (SMB) and Super Mario Bros. 3 (SMB3), subjects navigate levels by running, jumping and avoiding or defeating enemies. Shinobi III combines platform navigation with ninja combat.</p>
-                <p class="games-intro">The counts below include attempts across all subjects. An attempt starts when a subject begins a level with a full set of lives and lasts until they clear it or lose their last life. Dying and respawning within an attempt does not start a new one. In Mario 3, each life is stored as a separate recording, so one attempt can span up to three recordings.</p>
+                <p class="games-intro">For each game, the number of level attempts shown below is the total across all subjects. An attempt starts when a subject begins a level with a full set of lives and ends when they clear the level or lose their last life.</p>
                 <ul class="catalog">
                     <li class="cat-item">
                         <div class="cat-shot"><img src="img/games/cat_mario_w1l1.png" alt="Super Mario Bros. gameplay in World 1-1: Mario stands on a row of bricks and ? blocks, a Goomba walks below" width="672" height="378" loading="lazy"></div>
@@ -194,11 +194,11 @@
             <div class="block-rule coverage-wrap" id="subjects">
                 <div class="prose">
                     <h2>Subjects</h2>
-                    <p>Subject coverage differs across games. All five subjects have recordings for the three Mario games. Three of them (sub-01, sub-02 and sub-06) also have recordings for Shinobi III. All have recordings for both the ID and OOD test games.</p>
+                    <p>Subject coverage differs across games. All five subjects have gameplay data for the three Mario games. Three of them (sub-01, sub-02 and sub-06) also have data for Shinobi III. All have data for both the ID and OOD test games.</p>
                 </div>
                 <div class="table-wrap">
                     <table class="coverage">
-                        <caption class="sr-only">Available game recordings for each subject</caption>
+                        <caption class="sr-only">Available games for each subject</caption>
                         <thead>
                             <tr class="cov-group"><th></th><th scope="colgroup" colspan="3">Model training</th><th scope="colgroup" class="c-gap">ID test</th><th scope="colgroup" class="c-gap">OOD test</th></tr>
                             <tr><th></th><th scope="col">SMB</th><th scope="col">SMB3</th><th scope="col">Shinobi III</th><th scope="col" class="c-gap">All-Stars</th><th scope="col" class="c-gap">Hidden</th></tr>
@@ -227,7 +227,7 @@
                 <strong>(A)</strong> Recorded gameplay hours for each game, together with the number of levels, level attempts, level completion rate, controller action types, and game event types. A level attempt starts when a subject begins a level with a full set of lives and can span several lives. The level completion rate is the percentage of attempts completed successfully. Controller action types are distinct buttons or directional inputs, while game event types are distinct annotation labels describing player events, visible objects, and game states.
                 <strong>(B)</strong> Available fMRI hours for each subject and game, with totals across games shown for each subject. Grey cells indicate that a game was not recorded for a subject.
                 <strong>(C)</strong> Button presses per minute of recorded gameplay and the total number of annotated game events for each game.
-                <strong>(D)</strong> Level exposure across scanning sessions for subject 1 (sub-01). Levels in the Mario games are grouped by world (e.g., W1 denotes World 1). The darkest shade marks the first session in which each level was played. Other shades indicate the number of recorded repetitions per session. Plots for all subjects are provided in the challenge GitHub repository. In Super Mario Bros. and Super Mario Bros. 3, subjects progressed from one world to the next during the discovery phase. During the practice phase, they replayed levels they had already encountered. The game READMEs describe these phases in more detail.</figcaption>
+                <strong>(D)</strong> Level exposure across scanning sessions for subject 1 (sub-01). Levels in the Mario games are grouped by world (e.g., W1 denotes World 1). The darkest shade marks the first session in which each level was played. Other shades indicate the number of gameplay videos per session. Plots for all subjects are provided in the challenge GitHub repository. In Super Mario Bros. and Super Mario Bros. 3, subjects progressed from one world to the next during the discovery phase. During the practice phase, they replayed levels they had already encountered. The game READMEs describe these phases in more detail.</figcaption>
             </figure>
         </div>
     </section>
@@ -237,23 +237,23 @@
         <div class="panel-inner">
             <div class="prose">
                 <h2>Gameplay data and timing</h2>
-                <p>For each game, we provide gameplay video, audio, controller actions and game event annotations. The data are organized by subject, scanning session and run. A run is a continuous fMRI recording with one events table and can contain several gameplay recordings.</p>
+                <p>For each game, we provide gameplay video, audio, controller actions, and game event annotations. The data are organized by subject, scanning session, and fMRI run. An fMRI run is a continuous scan that can include several gameplay videos. For each run, a single events table lists when each gameplay video starts and when controller actions and game events occur.</p>
             </div>
             <dl class="dl">
                 <dt>Video and audio</dt>
-                <dd>Each <code>.mp4</code> file contains the video and audio from one continuous stretch of play, called a repetition. See <code>ANNOTATIONS.md</code> in each game’s <code>gamelogs/</code> folder for its frame rate. In the events table, <code>LevelStarted</code> marks the start of a level attempt. In <em>Super Mario Bros. 3</em>, each recording covers one life, so an attempt can span several recordings. <code>LevelRestarted</code> marks the start of the next life after the player dies.</dd>
+                <dd>Each gameplay video is an <code>.mp4</code> file containing both video and audio. In Super Mario Bros., Super Mario All-Stars, and Shinobi III, each gameplay video covers one level attempt, from the start of the level until the subject clears it or runs out of lives. In Super Mario Bros. 3, each life is saved as a separate video. For example, if a subject loses their first life and clears the level on their second, the two videos belong to the same attempt. In the events table, <code>LevelStarted</code> marks the start of the attempt and <code>LevelRestarted</code> marks the start of the next life. See the game-specific documentation for further information.</dd>
                 <dt>Controller actions</dt>
                 <dd>The events table records button presses and holds, including directional inputs. For example, <code>Action/Jump</code> marks a press of the jump button, and its duration gives the time the button was held for.</dd>
                 <dt>Game events</dt>
-                <dd>Annotations describe what happened during play, such as <code>ItemCollected/Coin</code>, <code>EnemyDefeated/Stomp/Goomba</code>, <code>PlayerDamaged</code> or <code>LevelCompleted</code>. Across the four games there are 258 distinct game event labels, excluding controller actions and <code>Repetition</code> markers. Each game’s <code>task-&lt;game&gt;_events.json</code> file describes its labels.</dd>
+                <dd>Game event annotations describe what happened during play, such as <code>ItemCollected/Coin</code>, <code>EnemyDefeated/Stomp/Goomba</code>, <code>PlayerDamaged</code>, or <code>LevelCompleted</code>. Across the four games there are 258 distinct game event labels, excluding controller actions and rows labeled <code>Repetition</code>. The events table uses one <code>Repetition</code> row to identify each gameplay video. Each game’s <code>task-&lt;game&gt;_events.json</code> file explains what each game event label means.</dd>
                 <dt>Timing</dt>
-                <dd>The fMRI scanner records continuously during a run, which can include several gameplay videos. The run has one continuous timeline, while each video starts at zero. Each event therefore has two timestamps, both in seconds: <code>onset</code> tells you how far into the fMRI run the event begins, and <code>onset_in_video</code> tells you how far into the corresponding gameplay video it begins. For each recorded repetition, the <code>Repetition</code> row links the two timelines. Its <code>onset</code> gives the video’s start time within the run, <code>duration</code> gives its length, and <code>stim_file</code> gives the path to the <code>.mp4</code> file containing the video and audio. Frame numbers are counted from the start of that video.</dd>
+                <dd>The fMRI run has one continuous timeline, while each gameplay video starts at zero. Each event therefore has two timestamps, both in seconds: <code>onset</code> tells you how far into the fMRI run the event begins, and <code>onset_in_video</code> tells you how far into the corresponding gameplay video it begins. Each gameplay video has a <code>Repetition</code> row in the events table that links the two timelines. Its <code>onset</code> gives the video’s start time within the fMRI run, and its <code>duration</code> gives the video’s length. In the example below, <code>stim_file</code> gives the path to the <code>.mp4</code> file containing the video and audio. Frame numbers are counted from the start of that video.</dd>
             </dl>
             <div class="prose">
             </div>
 
             <div class="block prose">
-                <h2>Gameplay annotations in one recording</h2>
+                <h2>Annotations in one gameplay video</h2>
                 <p>The example below shows how the gameplay video, controller actions and game events line up in time. The three frames show Mario approaching and stomping a Goomba. The timeline shows when the player pressed Jump and when the game registered the stomp.</p>
             </div>
 
@@ -261,7 +261,7 @@
             <div class="example">
                 <div class="example-head">
                     <h3>Mario stomps his first Goomba</h3>
-                    <span class="example-src">Real data · sub-01 · Super Mario Bros., World 1-1 · session 1, run 1, first recording</span>
+                    <span class="example-src">Real data · sub-01 · Super Mario Bros., World 1-1 · session 1, fMRI run 1, first gameplay video</span>
                 </div>
                 <ul class="frames">
                     <li><figure style="margin:0">
@@ -281,7 +281,7 @@
 <!-- Timeline: wide and narrow versions -->
 <svg class="ex-timeline ex-timeline--wide" viewBox="0 0 640 218" role="img" aria-labelledby="ex-tl-title ex-tl-desc">
 <title id="ex-tl-title">Annotations around the first Goomba stomp</title>
-<desc id="ex-tl-desc">Timeline from 8.3 to 10.2 seconds into the recording. Run is held from 8.517 seconds and Right from 8.617 seconds, both beyond the displayed interval. Jump is held from 9.033 to 9.366 seconds. The Goomba is on screen until 10.133 seconds. Frames A, B and C are at 8.917, 9.417 and 9.817 seconds. The stomp is annotated at 9.767 seconds, three frames before frame C.</desc>
+<desc id="ex-tl-desc">Timeline from 8.3 to 10.2 seconds into the gameplay video. Run is held from 8.517 seconds and Right from 8.617 seconds, both beyond the displayed interval. Jump is held from 9.033 to 9.366 seconds. The Goomba is on screen until 10.133 seconds. Frames A, B and C are at 8.917, 9.417 and 9.817 seconds. The stomp is annotated at 9.767 seconds, three frames before frame C.</desc>
 <line class="mk" x1="336.2" y1="18" x2="336.2" y2="184"/>
 <text class="mk-l" x="336.2" y="13" text-anchor="middle">A</text>
 <line class="mk" x1="449.9" y1="18" x2="449.9" y2="184"/>
@@ -317,7 +317,7 @@
 </svg>
 <svg class="ex-timeline ex-timeline--narrow" viewBox="0 0 360 250" role="img" aria-labelledby="ex-tl-title-n ex-tl-desc-n">
 <title id="ex-tl-title-n">Annotations around the first Goomba stomp</title>
-<desc id="ex-tl-desc-n">Timeline from 8.3 to 10.2 seconds into the recording. Run is held from 8.517 seconds and Right from 8.617 seconds, both beyond the displayed interval. Jump is held from 9.033 to 9.366 seconds. The Goomba is on screen until 10.133 seconds. Frames A, B and C are at 8.917, 9.417 and 9.817 seconds. The stomp is annotated at 9.767 seconds, three frames before frame C.</desc>
+<desc id="ex-tl-desc-n">Timeline from 8.3 to 10.2 seconds into the gameplay video. Run is held from 8.517 seconds and Right from 8.617 seconds, both beyond the displayed interval. Jump is held from 9.033 to 9.366 seconds. The Goomba is on screen until 10.133 seconds. Frames A, B and C are at 8.917, 9.417 and 9.817 seconds. The stomp is annotated at 9.767 seconds, three frames before frame C.</desc>
 <line class="mk" x1="119.1" y1="18" x2="119.1" y2="218"/>
 <text class="mk-l" x="119.1" y="13" text-anchor="middle">A</text>
 <line class="mk" x1="207.5" y1="18" x2="207.5" y2="218"/>
@@ -351,7 +351,7 @@
 <line class="tick" x1="310.6" y1="220" x2="310.6" y2="226"/>
 <text class="ax" x="310.6" y="242" text-anchor="middle">10.0 s</text>
 </svg>
-                <p class="ex-legend"><span class="l-a">Controller action held</span><span class="l-e">Sustained game event</span><span class="l-i">Instantaneous game event</span><span>A–C: frames above · seconds into the recording</span></p>
+                <p class="ex-legend"><span class="l-a">Controller action held</span><span class="l-e">Sustained game event</span><span class="l-i">Instantaneous game event</span><span>A–C: frames above · seconds into the gameplay video</span></p>
 
 <!-- Source rows -->
                 <details class="optional optional--inline" id="source-rows">
@@ -386,7 +386,7 @@
             <div class="prose">
                 <h2>fMRI responses</h2>
                 <p>We provide whole-brain functional magnetic resonance imaging (fMRI) responses recorded while subjects played video games.</p>
-                <p>Each fMRI run is a continuous recording that can contain several gameplay videos. For the three training games, participants can use the timestamps in the events table to align each gameplay recording with its fMRI time series. For ID and OOD testing, we release the gameplay data and keep the corresponding fMRI responses hidden.</p>
+                <p>Each fMRI run is a continuous scan that can contain several gameplay videos. For the three model training games, participants can use the timestamps in the events table to align each gameplay video with its fMRI time series. For ID and OOD testing, we release the gameplay data and keep the corresponding fMRI responses hidden.</p>
                 <p>The <a href="https://docs.cneuromod.ca/contents/timeseries.html#code" target="_blank" rel="noopener">CNeuroMod time series extraction pipeline</a> uses fMRI BOLD signal preprocessed with fMRIPrep in MNI152NLin2009cAsym space, and consists of several steps. Denoising includes a cosine high-pass filter and regression of 24 motion parameters, the mean white matter and cerebrospinal fluid signals, and the global signal. The voxel signals are smoothed with a 5 mm full width at half maximum (FWHM) kernel. Within each run, each voxel’s time series is then <em class="stat">z</em>-scored before the voxel-signals are averaged within each of the 1,134 brain parcels. The resulting parcel time series have a mean of approximately zero within each run, but their standard deviations can differ from one.</p>
             </div>
             <dl class="dl block">
@@ -405,9 +405,9 @@
         <div class="panel-inner">
             <h2>File structure</h2>
             <p class="prose">The top-level <code>README.md</code> gives an overview of the challenge data. The repository contains one folder per game (<code>mario/</code>, <code>mario3/</code>, <code>shinobi/</code> and <code>mariostars/</code>) and a shared <code>atlases/</code> folder.</p>
-            <p class="prose">Each game folder contains the gameplay data in <code>gamelogs/</code>, and the corresponding fMRI responses are in <code>fmri/</code>. The Super Mario All-Stars folder (<code>mariostars/</code>) contains only <code>gamelogs/</code> because its fMRI responses remain hidden for ID testing.</p>
-            <p class="prose">Within <code>gamelogs/</code>, the <code>task-&lt;game&gt;_events.json</code> file describes the game’s event labels. The recordings and annotations are organized by subject and scanning session. In the example below, <code>sub-01</code> identifies the subject and <code>ses-001</code> identifies the session.</p>
-            <p class="prose">Each session has two folders. <code>game_events/</code> contains one events table per run, and <code>game_replays/</code> contains one gameplay video (<code>*_recording.mp4</code>) per recorded repetition. Alongside each video, <code>*_summary.json</code> gives summary statistics such as duration, score and lives lost, and <code>*_lowlevel.npy</code> contains per-frame luminance, optical flow and audio envelope.</p>
+            <p class="prose">Each game folder contains the gameplay data in <code>gamelogs/</code>. For the three model training games, <code>fmri/</code> contains the corresponding fMRI responses. For the ID test game, Super Mario All-Stars, <code>mariostars/fmri/</code> contains the submission template. We withhold the corresponding fMRI responses.</p>
+            <p class="prose">Within <code>gamelogs/</code>, the <code>task-&lt;game&gt;_events.json</code> file describes the game’s event labels. The gameplay videos and annotations are organized by subject and scanning session. In the example below, <code>sub-01</code> identifies the subject and <code>ses-001</code> identifies the session.</p>
+            <p class="prose">Each session has two folders. <code>game_events/</code> contains one events table per fMRI run, and <code>game_replays/</code> contains the gameplay videos (<code>*_recording.mp4</code>). In the example below, all three files share <code>rep-000</code> because they belong to the same gameplay video, identified by a row labeled <code>Repetition</code> in the events table. The <code>*_summary.json</code> file gives summary statistics such as duration, score and lives lost, and <code>*_lowlevel.npy</code> contains per-frame luminance, optical flow and audio envelope.</p>
             <p class="prose">The shared <code>atlases/</code> folder contains the CNeuroMod 2026 atlas in MNI152NLin2009cAsym space, the grey-matter-masked atlas used for each subject, and a parcel table that maps label values to brain region names.</p>
 <pre class="codeblock">algonauts_2027.competitors/
 ├── README.md
@@ -425,7 +425,7 @@
 │       └── sub-01_task-mario_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_timeseries.h5
 ├── <span class="h">mario3/</span>                                                <span class="c"># same data layout as mario/</span>
 ├── <span class="h">shinobi/</span>                                               <span class="c"># same data layout as mario/</span>
-├── <span class="h">mariostars/</span>                                            <span class="c"># gamelogs/ only: fMRI hidden (ID test)</span>
+├── <span class="h">mariostars/</span>                                            <span class="c"># gamelogs/ and fmri/ (submission template only; fMRI hidden, ID test)</span>
 └── <span class="h">atlases/</span>                                               <span class="c"># template and per-subject grey-matter-masked atlases, parcel table</span></pre>
 
             <div class="prose block">
