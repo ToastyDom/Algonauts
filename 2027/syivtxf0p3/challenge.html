@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Challenge Details – Algonauts Project 2027</title>
+    <meta name="description" content="Challenge phases, dates, evaluation, rules, baseline model and Development Kit of the Algonauts Project 2027 challenge.">
+    <meta name="author" content="The Algonauts Project">
+    <!-- Colour theme -->
+    <script>(function(){var r=document.documentElement,m=null,q=/[?&]theme=(light|dark|system)/.exec(location.search);if(q){m=q[1];try{if(m==='system')localStorage.removeItem('ap27-theme');else localStorage.setItem('ap27-theme',m);}catch(e){}try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}else{try{m=localStorage.getItem('ap27-theme');}catch(e){}}if(m!=='light'&&m!=='dark')m='system';var t=m!=='system'?m:(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');r.setAttribute('data-theme',t);r.setAttribute('data-theme-pref',m);})();</script>
+    <link rel="icon" id="favicon" data-base="img/logos/" type="image/png" href="img/logos/logo_icon_light.png" sizes="32x32">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/draft.css">
+</head>
+
+<body class="page-sub">
+    <nav class="nav" id="nav" aria-label="Main">
+        <div class="nav-inner">
+            <a href="https://algonautsproject.com/" class="nav-logo">
+                <img src="img/logos/logo_icon_dark.png" alt="">
+                <span>The Algonauts Project</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">2027 Challenge</a></li>
+                <li><a href="challenge.html" class="active" aria-current="page">Challenge Details</a></li>
+                <li><a href="data.html">Challenge Data</a></li>
+                <li><a href="index.html#cite">Cite</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="index.html#team">Team</a></li>
+                <li><a href="index.html#signup">Stay Updated</a></li>
+                <li><a href="https://algonautsproject.com/2025/archive.html">Archive</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Colour theme">
+                <svg class="ti ti-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+                <svg class="ti ti-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+                <svg class="ti ti-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+            </button>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="nav-overlay">
+        <ul>
+            <li><a href="index.html">2027 Challenge</a></li>
+            <li><a href="challenge.html" class="active">Challenge Details</a></li>
+            <li><a href="data.html">Challenge Data</a></li>
+            <li><a href="index.html#cite">Cite</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="index.html#team">Team</a></li>
+            <li><a href="index.html#signup">Stay Updated</a></li>
+            <li><a href="https://algonautsproject.com/2025/archive.html">Archive</a></li>
+            <li><a href="https://algonautsproject.com/">Algonauts Project</a></li>
+        </ul>
+    </div>
+
+    <header class="page-head">
+        <div class="pixel-wave" aria-hidden="true"></div>
+        <div class="page-head-inner">
+            <h1>Challenge Details</h1>
+        </div>
+    </header>
+
+    <!-- Important dates -->
+    <section class="dates-strip" id="dates" aria-labelledby="dates-title">
+        <div class="dates-strip-inner">
+            <div class="dates-strip-head"><h2 id="dates-title">Important dates</h2></div>
+            <!-- Timeline -->
+            <div class="cal" aria-hidden="true">
+                <div class="cal-dur">
+                    <span style="--x:39.912%">6 months</span>
+                    <span style="--x:81.360%">1 week</span>
+                </div>
+                <div class="cal-bar">
+                    <span class="cal-dev" style="--s:0%;--e:79.825%"></span>
+                    <span class="cal-gen" style="--s:79.825%;--e:82.895%"></span>
+                    <span class="cal-pt cal-rep" style="--x:87.061%"></span>
+                    <span class="cal-pt cal-res" style="--x:90.132%"></span>
+                    <span class="cal-ccn" style="--s:98.246%;--e:100%"></span>
+                </div>
+                <div class="cal-months">
+                    <i style="--x:7.895%"></i><i style="--x:21.491%"></i><i style="--x:33.772%"></i><i style="--x:47.368%"></i><i style="--x:60.526%"></i><i style="--x:74.123%"></i><i style="--x:87.281%"></i>
+                    <span style="--x:3.947%">Dec 2026</span>
+                    <span style="--x:14.693%">Jan 2027</span>
+                    <span style="--x:27.632%">Feb</span>
+                    <span style="--x:40.570%">Mar</span>
+                    <span style="--x:53.947%">Apr</span>
+                    <span style="--x:67.325%">May</span>
+                    <span style="--x:80.702%">Jun</span>
+                    <span style="--x:93.640%">Jul</span>
+                </div>
+            </div>
+            <dl class="dates-list">
+                <div><dt><i class="cal-key cal-key--dev" aria-hidden="true"></i>Development&nbsp;Phase <span class="dur">(6 months)</span></dt><dd>Dec 14, 2026 – Jun 13, 2027<span class="when"></span></dd></div>
+                <div><dt><i class="cal-key cal-key--gen" aria-hidden="true"></i>Generalization&nbsp;Phase <span class="dur">(1 week)</span></dt><dd>Jun 14 – Jun 20, 2027<span class="when"></span></dd></div>
+                <div><dt><i class="cal-key cal-key--rep" aria-hidden="true"></i>Report and code deadline</dt><dd>Jun 30, 2027<span class="when"></span></dd></div>
+                <div><dt><i class="cal-key cal-key--res" aria-hidden="true"></i>Results announced</dt><dd>Jul 7, 2027<span class="when"></span></dd></div>
+                <div><dt><i class="cal-key cal-key--ccn" aria-hidden="true"></i>CCN 2027, Edinburgh</dt><dd>Jul 26–29, 2027</dd></div>
+            </dl>
+            <p class="dates-note">Submission deadlines are at 23:59 Anywhere on Earth (AoE, UTC−12) on the dates listed. This also applies to the report and code deadline.</p>
+        </div>
+    </section>
+
+    <nav class="tabs" data-tabs aria-label="Challenge details">
+        <div class="tabs-inner" role="tablist">
+            <a class="tab" role="tab" href="#overview" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</a>
+            <a class="tab" role="tab" href="#phases" id="tab-phases" aria-controls="phases" aria-selected="false">Phases</a>
+            <a class="tab" role="tab" href="#evaluation" id="tab-evaluation" aria-controls="evaluation" aria-selected="false">Evaluation<span class="tab-long"> &amp; Submission</span></a>
+            <a class="tab" role="tab" href="#rules" id="tab-rules" aria-controls="rules" aria-selected="false">Rules</a>
+            <a class="tab" role="tab" href="#baseline" id="tab-baseline" aria-controls="baseline" aria-selected="false" aria-label="Baseline &amp; Development Kit">Baseline &amp; <span class="tab-long">Development </span>Kit</a>
+        </div>
+    </nav>
+
+    <!-- Overview -->
+    <section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="panel-inner">
+            <div class="prose">
+                <h2>Challenge motivation</h2>
+                <p>Understanding how the human brain works is one of the key challenges that science and society face. The goal of the Algonauts Project is to provide a platform for researchers in biological and artificial intelligence to cooperate and compete in developing encoding models that predict brain responses to perception and action. By comparing these predicted responses with those measured from the human brain, the challenge provides an open and quantitative way to assess progress in explaining human brain activity.</p>
+                <p>Earlier Algonauts challenges asked how well encoding models could predict brain responses during passive perception. The 2027 challenge takes the next step from passive perception to active interaction. During gameplay, perception and action form a closed loop: what players see and hear guides their decisions and actions, and those actions shape what they see and hear next.</p>
+                <p>How well does your encoding model account for brain activity during gameplay?</p>
+
+                <h2>Challenge overview</h2>
+                <p>Challenge participants train encoding models that predict human fMRI responses during gameplay and that generalize across games. In collaboration with the <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener">Courtois NeuroMod Project (CNeuroMod)</a>, we provide the following resources:</p>
+                <ul>
+                    <li>Gameplay data from three <a href="data.html#training-games">model training games</a>: Super Mario Bros., Super Mario Bros. 3, and Shinobi III: Return of the Ninja Master. The gameplay data include video, audio, controller actions, and game event annotations.</li>
+                    <li>Brain responses recorded with functional magnetic resonance imaging (fMRI) while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels.</li>
+                    <li>A <a href="#baseline">Development Kit</a> and video tutorial showing how to explore the data, train the challenge baseline encoding model, and prepare a submission.</li>
+                </ul>
+                <p>The challenge has two competitive <a href="#phases">phases</a>. During the Development Phase, we test the encoding models’ in-distribution (ID) generalization on all recorded levels of the Super Mario Bros. remake in Super Mario All-Stars. The remake updates the graphics while preserving the original levels and basic actions. During the Generalization Phase, we test the encoding models’ out-of-distribution (OOD) generalization on a separate set of games whose identities remain hidden until this phase begins.</p>
+                <p>For both generalization tests, we release the gameplay data and keep the corresponding fMRI responses hidden. Participants submit their predicted fMRI responses to Codabench for automatic scoring (see <a href="#evaluation">Evaluation and submission</a>). The final challenge ranking will be determined solely based on the encoding models’ OOD generalization scores.</p>
+                <p>After the competition, the ID and OOD generalization benchmarks will remain open in the Post-Challenge Phase. Participants can submit predictions for the same test gameplay data and compare their results with submissions from the official challenge. The corresponding fMRI responses will remain hidden.</p>
+            </div>
+
+            <!-- Figure 1 -->
+            <figure class="figure">
+                <div class="fig1-full">
+                    <a class="figure-mat fig1-mat only-dark" href="img/Algonauts%202027%20challenge%20overview%20(wide%20dark).png" target="_blank" rel="noopener">
+                        <img src="img/Algonauts%202027%20challenge%20overview%20(wide%20dark).png" alt="Panels A–C show the training games, the Super Mario All-Stars ID test game and how gameplay data are used to predict fMRI responses in 1,134 parcels. Panels D–F show the baseline brain maps, OOD testing and the public ID and OOD benchmarks." width="2200" height="1950" loading="lazy">
+                    </a>
+                    <a class="figure-mat fig1-mat only-light" href="img/Algonauts%202027%20challenge%20overview%20(wide).png" target="_blank" rel="noopener">
+                        <img src="img/Algonauts%202027%20challenge%20overview%20(wide).png" alt="Panels A–C show the training games, the Super Mario All-Stars ID test game and how gameplay data are used to predict fMRI responses in 1,134 parcels. Panels D–F show the baseline brain maps, OOD testing and the public ID and OOD benchmarks." width="2200" height="1950" loading="lazy">
+                    </a>
+                    <a class="fig-open only-dark" href="img/Algonauts%202027%20challenge%20overview%20(wide%20dark).png" target="_blank" rel="noopener">Open full size &#8599;</a><a class="fig-open only-light" href="img/Algonauts%202027%20challenge%20overview%20(wide).png" target="_blank" rel="noopener">Open full size &#8599;</a>
+                </div>
+                <!-- Figure 1, phone version -->
+                <div class="fig-web" role="group" aria-label="Figure 1, simplified">
+                    <p class="label">Figure 1, simplified</p>
+                    <ol class="fw-flow">
+                        <li><span class="fw-k">Input</span><strong>Gameplay data</strong><span>Video, audio, controller actions and game events</span></li>
+                        <li><span class="fw-k">Model</span><strong>Encoding model</strong></li>
+                        <li><span class="fw-k">Output</span><strong>Predicted fMRI</strong><span>1,134 brain parcels</span></li>
+                    </ol>
+                    <ol class="fw-phases">
+                        <li><span class="fw-k">Phase 1</span><strong>Development Phase</strong><span>Model training on Super Mario Bros., Super Mario Bros. 3 and Shinobi III. In-distribution (ID) testing on all recorded levels from Super Mario All-Stars. Baseline <em class="stat">r</em> = 0.210.</span></li>
+                        <li><span class="fw-k">Phase 2</span><strong>Generalization Phase</strong><span>Out-of-distribution (OOD) testing on hidden games and final ranking</span></li>
+                        <li><span class="fw-k">After the challenge</span><strong>Post-Challenge Phase</strong><span>Ongoing public ID and OOD benchmark</span></li>
+                    </ol>
+                    <p style="margin-top:14px"><a class="text-link only-dark" href="img/Algonauts%202027%20challenge%20overview%20(wide%20dark).png" target="_blank" rel="noopener">Open the original Figure 1 &#8599;</a><a class="text-link only-light" href="img/Algonauts%202027%20challenge%20overview%20(wide).png" target="_blank" rel="noopener">Open the original Figure 1 &#8599;</a></p>
+                </div>
+                <figcaption><strong>Figure 1 | Overview of the Algonauts Project 2027 challenge</strong>.
+                <strong>(A-B)</strong> Challenge participants receive gameplay data in the form of video, audio, controller actions, and game events from four challenge games: <em>Super Mario Bros.</em> (SMB), <em>Super Mario All-Stars</em>, <em>Super Mario Bros. 3</em> (SMB3), and <em>Shinobi III: Return of the Ninja Master</em>.
+                <strong>(C)</strong> This data serves as input to encoding models that predict fMRI responses across 1,134 brain parcels.
+                <strong>(D)</strong> During the challenge Development Phase, models are trained on released fMRI data from SMB, SMB3, and Shinobi III, and tested on all recorded levels from <em>Super Mario All-Stars</em> for in-distribution (ID) generalization. The brain maps show the prediction accuracy of the challenge baseline model on the ID test data, measured as Pearson's <em class="stat">r</em> for each brain parcel and averaged across the five test subjects.
+                <strong>(E)</strong> During the Generalization Phase, models are tested on out-of-distribution (OOD) games for OOD generalization, with performance determining the final challenge ranking. <strong>(D,E)</strong> All gameplay data are released for both ID and OOD test sets, while the corresponding fMRI responses remain hidden.
+                <strong>(F)</strong> During the Post-Challenge Phase, both ID and OOD testing continue as public benchmarks.</figcaption>
+            </figure>
+
+            <div class="prose block">
+                <div class="btn-row">
+                    <a href="data.html" class="btn btn-primary">Challenge data</a>
+                    <a href="#" class="btn btn-ghost">Participate on Codabench</a><!-- TODO -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phases & dates -->
+    <section class="panel" id="phases" role="tabpanel" aria-labelledby="tab-phases">
+        <div class="panel-inner">
+            <h2>Challenge phases</h2>
+            <p class="prose">The challenge has two competitive phases. During the Development Phase, challenge participants train their encoding models and test them in-distribution (ID). During the Generalization Phase, the encoding models are tested out-of-distribution (OOD), and the resulting scores determine the final challenge ranking. Both ID and OOD generalization tests remain available after the challenge is over in the Post-Challenge Phase.</p>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead><tr><th>Phase</th><th>Dates</th><th>Test data (fMRI withheld)</th><th>Submissions per team</th></tr></thead>
+                    <tbody>
+                        <tr><td>Development Phase</td><td>Dec 14, 2026 – Jun 13, 2027</td><td>ID game (Super Mario All-Stars)</td><td>Unlimited</td></tr>
+                        <tr><td>Generalization Phase</td><td>Jun 14 – Jun 20, 2027</td><td>OOD games (hidden)</td><td>Up to 10</td></tr>
+                        <tr><td>Post-Challenge Phase</td><td>Jun 21, 2027 – Indefinite</td><td>ID and OOD games, separate leaderboards</td><td>Unlimited</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="prose block">
+                <h3>Development Phase <span class="muted">(6&nbsp;months)</span></h3>
+                <p><strong>Model training.</strong> The three <a href="data.html#training-games">model training games</a> are Super Mario Bros., Super Mario Bros. 3 and Shinobi III: Return of the Ninja Master. We provide approximately 25 to 33 hours of gameplay data per subject. We also release the corresponding fMRI responses for model training.</p>
+                <p><strong>ID testing.</strong> ID testing is based on the
+                visually enhanced remake of Super Mario Bros. from
+                <a href="data.html#id-test">Super Mario All-Stars</a>, a collection of four Mario remakes.
+                This remake preserves the original levels and basic
+                actions. We release approximately 4 to 8 hours of gameplay data per subject across all 22 recorded levels. The corresponding fMRI responses remain hidden. Challenge participants <a href="#submission">submit predicted fMRI responses</a> for the ID game to Codabench, where they are scored against the hidden responses (see <a href="#evaluation">Evaluation and submission</a>). Participants can use the ID scores to compare model variants during this phase.</p>
+                <h3>Generalization Phase <span class="muted">(1 week)</span></h3>
+                <p><strong>OOD testing.</strong> At the start of this phase, we will reveal the <a href="data.html#ood-games">OOD games</a> and release approximately 2 hours of gameplay data per test subject. We provide the same gameplay data modalities as during the Development Phase and keep the corresponding fMRI responses hidden. To limit game-specific preparation, we will withhold the game identities until this phase begins. Challenge participants submit predicted fMRI responses for the OOD games to Codabench, where they are scored against the hidden responses. The resulting OOD generalization scores will determine the final challenge ranking.</p>
+                <h3>Post-Challenge Phase <span class="muted">(indefinite)</span></h3>
+                <p>Following the competitive phases, the ID and OOD generalization tests remain open as public benchmarks. Participants can submit predictions for the same ID and OOD test gameplay data to compare future encoding models with submissions from the official challenge. The corresponding fMRI responses remain hidden.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation & Submission -->
+    <section class="panel" id="evaluation" role="tabpanel" aria-labelledby="tab-evaluation">
+        <div class="panel-inner">
+        <div class="prose">
+            <h2>Evaluation and submission</h2>
+            <p>Codabench automatically evaluates model predictions by comparing the predicted fMRI time series with the corresponding withheld measurements. ID testing uses all recorded levels from Super Mario All-Stars, comprising approximately 4 to 8 hours of gameplay per subject. OOD testing uses approximately 2 hours of gameplay per subject. Both test sets contain data from <span class="subj">sub-01</span>, <span class="subj">sub-02</span>, <span class="subj">sub-03</span>, <span class="subj">sub-05</span> and <span class="subj">sub-06</span>.</p>
+            <p>Because the blood-oxygen-level-dependent (BOLD) response is delayed, the first six fMRI samples (six TRs) of each gameplay video can reflect activity before the video began. Codabench therefore excludes these samples from scoring. For each subject and game, the remaining predicted and measured fMRI time series are concatenated across all corresponding gameplay videos in the test set. Pearson’s correlation coefficient (<em class="stat">r</em>) is then calculated between the predicted and measured sequences separately for each of the 1,134 brain parcels.</p>
+            <p>The parcel correlations are averaged to obtain one score per subject and game. For the OOD test set, which contains multiple games, game scores are averaged within each subject, weighting games equally. The scores are finally averaged across subjects to obtain a single prediction accuracy score per submission. The ID scores determine submission rankings on the public leaderboard during the Development Phase, whereas the OOD scores determine the final challenge ranking.</p>
+
+            <div class="block" id="submission">
+                <h3>Prepare a submission</h3>
+                <p>For each of the five test subjects, you will submit predicted fMRI responses for the Super Mario All-Stars gameplay data during the Development Phase and for the OOD gameplay data during the Generalization Phase.</p>
+                <p>We will provide a submission template that lists the number of fMRI time points for each gameplay video. For the ID test game Super Mario All-Stars, you can find the template at <code>algonauts_2027.competitors/<wbr>mariostars/<wbr>fmri/<wbr>submission_template.tsv</code>. The time points are spaced 1.49 seconds apart. At each time point, you will predict one fMRI response value for each of the 1,134 brain parcels. For example, if the template lists 36 time points for a gameplay video, your predictions for that video will have 36 rows in chronological order and 1,134 columns, one per parcel.</p>
+                <p>The <a href="#">challenge submission section of the Development Kit</a><!-- TODO: direct link to the notebook's "Challenge submission" section --> will show how to use the timing information and how to format your predictions before uploading them to Codabench.</p>
+                <div class="btn-row submit-action">
+                    <a href="#" class="btn btn-primary">Submit on Codabench</a><!-- TODO: Codabench link -->
+                </div>
+            </div>
+
+            <div class="block aside-note" id="validate">
+                <h3>Validate before submitting <span class="muted">(optional)</span></h3>
+                <p>Before submitting your predictions, you can assess your model’s cross-game generalization by dividing the released model training data by game. For example, you can train your model on Super Mario Bros. and Super Mario Bros. 3, and then assess its prediction accuracy on Shinobi III. This tests how well the model generalizes to a game with different sensory content, actions and game events. This cross-game generalization is only possible for <span class="subj">sub-01</span>, <span class="subj">sub-02</span> and <span class="subj">sub-06</span> (since the other subjects do not have fMRI responses for Shinobi).</p>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Rules -->
+    <section class="panel" id="rules" role="tabpanel" aria-labelledby="tab-rules">
+        <div class="panel-inner">
+            <h2>Rules</h2>
+            <ol class="num-list">
+                <li>Challenge participants can use any encoding model derived from any source and may use <a href="data.html#external-data">external training data</a>. However, training models on any neural responses corresponding to the ID or OOD test gameplay data is prohibited.</li>
+                <li>Each team can make an unlimited number of submissions during the Development Phase and a maximum of ten submissions during the Generalization Phase. Each team can only compete using one account.
+                    <p class="rule-note"><strong>Violation of either rule 1 or rule 2 will result in disqualification from the challenge.</strong></p>
+                </li>
+                <li>To promote open science, challenge participants who wish to be considered for the final ranking must publish a short report (approximately 4–8 pages) describing their encoding model and methodology on a preprint server (e.g., <em>arXiv</em> or <em>bioRxiv</em>). Participants must send the preprint link to the organizers by <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZY-8LlFRP8UwApTOud4abFKHYZJWoLZtYmwor3snr8cguFA/viewform?usp=dialog" target="_blank" rel="noopener">filling out this form</a> by June 30, 2027.</li>
+                <li>The three highest-ranked teams must make their code openly available (e.g., on GitHub) and submit the code repository link to the organizers using <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZY-8LlFRP8UwApTOud4abFKHYZJWoLZtYmwor3snr8cguFA/viewform?usp=dialog" target="_blank" rel="noopener">the same form</a> by June 30, 2027. In the spirit of open science, all teams are encouraged to make their code openly available.</li>
+            </ol>
+            <div class="btn-row rule-action">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZY-8LlFRP8UwApTOud4abFKHYZJWoLZtYmwor3snr8cguFA/viewform?usp=dialog" class="btn btn-ghost" target="_blank" rel="noopener">Submit report and code links</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Baseline & Development Kit -->
+    <section class="panel" id="baseline" role="tabpanel" aria-labelledby="tab-baseline">
+        <div class="panel-inner">
+            <div class="prose">
+                <h2>Development Kit</h2>
+                <p>The Development Kit is an interactive Python notebook that runs on Google Colab or locally as a Jupyter Notebook, and includes the following sections:</p>
+            </div>
+            <ol class="num-list">
+                <li><strong>Setup:</strong> Install the required libraries and access the tutorial data.</li>
+                <li><strong>Data familiarization:</strong> Explore the gameplay videos, controller actions and game events alongside the corresponding fMRI responses.</li>
+                <li><strong>Feature extraction:</strong> Convert gameplay video, audio, controller actions and game event annotations into model features.</li>
+                <li><strong>Encoding model training:</strong> Train the challenge baseline model to predict fMRI responses from gameplay features, then compare its predictions with the measured responses.</li>
+                <li><strong>Challenge submission:</strong> Prepare and format your predicted fMRI responses before uploading them to Codabench.</li>
+            </ol>
+            <div class="btn-row" style="margin-top:10px">
+                <a href="#" class="btn btn-primary">Development Kit</a><!-- TODO -->
+                <a href="#" class="btn btn-ghost">Development Kit tutorial video</a><!-- TODO -->
+            </div>
+
+            <div class="block">
+                <div class="prose">
+                    <h2>Challenge baseline model</h2>
+                    <p>We provide a challenge baseline encoding model as a working example and a reference point of prediction accuracy. Participants may use their own features, model architectures and training strategies.</p>
+                    <p>The baseline model extracts gameplay features at each fMRI sampling interval (repetition time, TR&nbsp;=&nbsp;1.49&nbsp;s). To account for the delay in the blood-oxygen-level-dependent (BOLD) response, the model uses features from four consecutive intervals, the most recent of which precedes the response by three TRs (4.47&nbsp;s). It concatenates these features and uses ridge regression to predict the response of each brain parcel. On the in-distribution test game, Super Mario All-Stars, the baseline achieves a prediction accuracy score of <em class="stat">r</em>&nbsp;=&nbsp;0.209.</p>
+                </div>
+                <div class="table-wrap" style="max-width:var(--textw)">
+                    <table class="table">
+                        <thead><tr><th>Gameplay data</th><th>Features</th></tr></thead>
+                        <tbody>
+                            <tr><td>Video</td><td>Activations from the final pooling layer of the pretrained Slow R50 video network, projected onto the first 100 principal components.</td></tr>
+                            <tr><td>Audio</td><td>Mel-frequency cepstral coefficients (MFCCs), averaged within each TR and projected onto the first 10 principal components.</td></tr>
+                            <tr><td>Controller actions</td><td>Fraction of each TR for which each controller action is held, using 8 action labels.</td></tr>
+                            <tr><td>Game events</td><td>A 384-dimensional embedding represents each event description. Within each TR, the model sums the embeddings weighted by the fraction of the TR each event was active for (1 for an instantaneous event such as <code>Item_collected/Coin</code>), and appends the sum of these weights as the 385th feature.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="pixel-divider" aria-hidden="true"></div>
+    <footer class="footer">
+        <!-- Sponsor, partners and acknowledgements -->
+        <div class="footer-credits">
+            <div class="fc-groups">
+                <div class="fc-group" id="sponsors">
+                    <h2 class="fc-k">Sponsor</h2>
+                    <ul class="fc-logos">
+                        <li><a href="https://karavela.ai/en" target="_blank" rel="noopener"><span class="fc-tile"><img class="fc-karavela" src="img/sponsors/karavela_logo.svg" alt="Karavela" width="1538" height="258"></span></a></li>
+                            </ul>
+                </div>
+                <!-- Partners -->
+                <div class="fc-group">
+                    <h2 class="fc-k">Partners</h2>
+                    <ul class="fc-logos">
+                        <li><a href="https://www.cneuromod.ca/" target="_blank" rel="noopener"><span class="fc-tile"><img class="fc-cneuromod" src="img/CneuroMod.png" alt="CNeuroMod — The Courtois Project on Neuronal Modelling"></span><span class="fc-cap">In collaboration with</span></a></li>
+                        <li><a href="http://2027.ccneuro.org/" target="_blank" rel="noopener"><span class="fc-tile"><img class="fc-ccn" src="img/logos/ccn_logo.png" alt="Cognitive Computational Neuroscience (CCN)"></span><span class="fc-cap">Hosted at CCN 2027</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="fc-ack" id="acknowledgements"><strong>Acknowledgements.</strong> This work was supported by the BMFTR neuroAI grant GROWUPAI (R.M.C., G.R.), DFG grants CI 241/1-3, CI 241/1-7 and INST 272/297-2 (R.M.C.), DFG project 5368 (ARENA) and grant RO 6458/5-1 (LEECHI) (G.R.), and an ERC Consolidator Grant (ERC-CoG-2024101123101) (R.M.C.). G.R. is also supported by the Hessian Center for Artificial Intelligence (hessian.AI). We thank Karavela for supporting the challenge. The Courtois Project on Neuronal Modelling was made possible by a generous donation from the Courtois foundation, administered by the Fondation Institut Gériatrie Montréal at CIUSSS du Centre-Sud-de-l’île-de-Montréal and University of Montreal.</p>
+        </div>
+        <div class="footer-inner">
+            <div>
+                <ul class="footer-links">
+                    <li><a href="index.html">2027 Challenge</a></li>
+                    <li><a href="challenge.html">Challenge Details</a></li>
+                    <li><a href="data.html">Challenge Data</a></li>
+                    <li><a href="https://algonautsproject.com/2025/archive.html">Challenge Archive</a></li>
+                    <li><a href="https://algonautsproject.com/">algonautsproject.com</a></li>
+                </ul>
+                <p class="footer-copy">&copy; 2026 The Algonauts Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/draft.js"></script>
+</body>
+</html>
