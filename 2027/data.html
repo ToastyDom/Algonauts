@@ -92,8 +92,8 @@
 
     <div class="hud" role="region" aria-label="Dataset at a glance">
         <div class="hud-inner">
-            <div class="hud-item"><span class="hud-k">Gameplay</span><span class="hud-v">174.9 h</span></div>
-            <div class="hud-item"><span class="hud-k">fMRI</span><span class="hud-v">192.9 h</span></div>
+            <div class="hud-item"><span class="hud-k">Gameplay</span><span class="hud-v">174.7 h</span></div>
+            <div class="hud-item"><span class="hud-k">fMRI</span><span class="hud-v">192.7 h</span></div>
             <div class="hud-item"><span class="hud-k">Games</span><span class="hud-v">4 + hidden</span></div>
             <div class="hud-item"><span class="hud-k">Subjects</span><span class="hud-v">5</span></div>
             <div class="hud-item"><span class="hud-k">Brain parcels</span><span class="hud-v">1,134</span></div>
@@ -108,7 +108,7 @@
                 <h2 class="h2" style="margin-bottom:14px">Access the data</h2>
                 <p>The challenge data are collected and curated by the
                 <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener">Courtois NeuroMod Project</a>.
-                The documentation in each game’s <code>gamelogs/</code> folder explains the annotations, gameplay videos and game-specific details. See the <a href="#files">file structure</a> for the layout of the gameplay and fMRI data.</p>
+                The <code>README.md</code> in each game folder explains the annotations, gameplay videos and game-specific details. See the <a href="#files">file structure</a> for the layout of the gameplay and fMRI data.</p>
             </div>
             <div>
             <ol class="num-list" style="margin-top:6px">
@@ -148,7 +148,7 @@
                     <li class="cat-item">
                         <div class="cat-shot"><img src="img/games/cat_mario_w1l1.png" alt="Super Mario Bros. gameplay in World 1-1: Mario stands on a row of bricks and ? blocks, a Goomba walks below" width="672" height="378" loading="lazy"></div>
                         <div><h3>Super Mario Bros.</h3>
-                        <p class="cat-meta"><span>22 levels</span> · <span>3,221 attempts</span></p></div>
+                        <p class="cat-meta"><span>22 levels</span> · <span>3,215 attempts</span></p></div>
                     </li>
                     <li class="cat-item">
                         <div class="cat-shot"><img src="img/games/cat_mario3.png" alt="Super Mario Bros. 3 gameplay: Mario jumps past a Piranha Plant in a pipe" width="720" height="405" loading="lazy"></div>
@@ -217,10 +217,10 @@
             <!-- Figure 2 -->
             <figure class="figure figure--block" id="coverage-figure">
                 <a class="figure-mat fig2-mat only-dark" href="img/Algonauts%202027%20dataset%20overview%20figure%20dark.png" target="_blank" rel="noopener">
-                    <img src="img/Algonauts%202027%20dataset%20overview%20figure%20dark.png" alt="Gameplay hours and level statistics per game, fMRI hours per subject and game (192.9 hours in total), button presses per minute and annotated game events per game, and level exposure across scanning sessions for sub-01." width="2560" height="1350" loading="lazy">
+                    <img src="img/Algonauts%202027%20dataset%20overview%20figure%20dark.png" alt="Gameplay hours and level statistics per game, fMRI hours per subject and game (192.7 hours in total), button presses per minute and annotated game events per game, and level exposure across scanning sessions for sub-01." width="2560" height="1350" loading="lazy">
                 </a>
                 <a class="figure-mat fig2-mat only-light" href="img/Algonauts%202027%20dataset%20overview%20figure.png" target="_blank" rel="noopener">
-                    <img src="img/Algonauts%202027%20dataset%20overview%20figure.png" alt="Gameplay hours and level statistics per game, fMRI hours per subject and game (192.9 hours in total), button presses per minute and annotated game events per game, and level exposure across scanning sessions for sub-01." width="2560" height="1350" loading="lazy">
+                    <img src="img/Algonauts%202027%20dataset%20overview%20figure.png" alt="Gameplay hours and level statistics per game, fMRI hours per subject and game (192.7 hours in total), button presses per minute and annotated game events per game, and level exposure across scanning sessions for sub-01." width="2560" height="1350" loading="lazy">
                 </a>
                 <a class="fig-open only-dark" href="img/Algonauts%202027%20dataset%20overview%20figure%20dark.png" target="_blank" rel="noopener">Open full size &#8599;</a><a class="fig-open only-light" href="img/Algonauts%202027%20dataset%20overview%20figure.png" target="_blank" rel="noopener">Open full size &#8599;</a>
                 <figcaption><strong>Figure 2 | Scale and coverage of the gameplay and fMRI data</strong>.
@@ -405,13 +405,14 @@
         <div class="panel-inner">
             <h2>File structure</h2>
             <p class="prose">The top-level <code>README.md</code> gives an overview of the challenge data. The repository contains one folder per game (<code>mario/</code>, <code>mario3/</code>, <code>shinobi/</code> and <code>mariostars/</code>) and a shared <code>atlases/</code> folder.</p>
-            <p class="prose">Each game folder contains the gameplay data in <code>gamelogs/</code>. For the three model training games, <code>fmri/</code> contains the corresponding fMRI responses. For the ID test game, Super Mario All-Stars, <code>mariostars/fmri/</code> contains the submission template. We withhold the corresponding fMRI responses.</p>
+            <p class="prose">Each game folder contains its own <code>README.md</code> and the gameplay data in <code>gamelogs/</code>. For the three model training games, <code>fmri/</code> contains the corresponding fMRI responses. For the ID test game, Super Mario All-Stars, <code>mariostars/fmri/</code> contains the submission template. We withhold the corresponding fMRI responses.</p>
             <p class="prose">Within <code>gamelogs/</code>, the <code>task-&lt;game&gt;_events.json</code> file describes the game’s event labels. The gameplay videos and annotations are organized by subject and scanning session. In the example below, <code>sub-01</code> identifies the subject and <code>ses-001</code> identifies the session.</p>
             <p class="prose">Each session has two folders. <code>game_events/</code> contains one events table per fMRI run, and <code>game_replays/</code> contains the gameplay videos (<code>*_recording.mp4</code>). In the example below, all three files share <code>rep-000</code> because they belong to the same gameplay video, identified by a row labeled <code>Repetition</code> in the events table. The <code>*_summary.json</code> file gives summary statistics such as duration, score and lives lost, and <code>*_lowlevel.npy</code> contains per-frame luminance, optical flow and audio envelope.</p>
             <p class="prose">The shared <code>atlases/</code> folder contains the CNeuroMod 2026 atlas in MNI152NLin2009cAsym space, the grey-matter-masked atlas used for each subject, and a parcel table that maps label values to brain region names.</p>
 <pre class="codeblock">algonauts_2027.competitors/
 ├── README.md
 ├── <span class="h">mario/</span>
+│   ├── README.md                                          <span class="c"># game README</span>
 │   ├── gamelogs/
 │   │   ├── task-mario_events.json                         <span class="c"># event label descriptions</span>
 │   │   └── sub-01/ses-001/
