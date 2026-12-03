@@ -400,6 +400,8 @@ body.menu-open { overflow: hidden; }
 .host-chip img { height: 30px; width: auto; }
 .host--cneuromod .host-chip img { height: 36px; }
 .host--ccn .host-chip img { height: 24px; }
+.host--karavela { flex-basis: 100%; }
+.host--karavela .host-chip img { height: 23px; }
 .host-cap { font-size: .68rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--text-dim); }
 .news h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); font-weight: 800; letter-spacing: -.5px; margin-bottom: 18px; }
 .news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -475,8 +477,14 @@ body.menu-open { overflow: hidden; }
 .dates-table time { white-space: nowrap; }
 .dates-note { margin: 14px 0 0; font-size: .9rem; color: var(--text-dim); }
 .dates-note + .dates-note { margin-top: 8px; }
+.prizes-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 24px; margin-bottom: 16px; }
+.prizes-head .col-title { margin-bottom: 0; }
 .prize-grand { margin: 0 0 22px; color: var(--text-2); line-height: 1.5; }
 .prize-grand strong { color: var(--text); }
+.prize-credit { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.prize-credit .host-cap { font-size: .6rem; }
+.prize-credit-card { display: inline-flex; align-items: center; padding: 6px 12px; background: var(--logo-bg); border: 1px solid var(--logo-line); border-radius: var(--r); }
+.prize-credit-card img { height: 16px; width: auto; }
 .podium { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; border-bottom: 2px solid var(--line-2); }
 .pd { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 8px 18px; background: var(--soft); border-radius: 3px 3px 0 0; text-align: center; }
 .pd--1 { order: 2; min-height: 206px; --medal: #f4c430; --medal-t: #f4c430; }
