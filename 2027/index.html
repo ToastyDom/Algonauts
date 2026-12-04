@@ -37,6 +37,13 @@
         .sponsors-col .sponsor-mat li { flex: 1 1 0; min-width: 0; min-height: 150px; }
         @media (max-width: 640px) { .sponsors-col .sponsor-mat li { min-height: 112px; } }
         .sponsors-col .orgs-note { margin: 0 0 22px; color: var(--text-2); }
+        .host--karavela { flex-basis: 100%; }
+        .host--karavela .host-chip img { height: 23px; }
+        .sponsor-tier .host-cap { display: block; margin: 0 0 10px; }
+        .sponsor-tier--minor { margin-top: 22px; }
+        .sponsors-col .sponsor-mat--minor li { flex: 0 1 200px; min-height: 80px; }
+        .sponsor-mat .sp-hessian { height: 26px; }
+        @media (max-width: 640px) { .sponsors-col .sponsor-mat--minor li { min-height: 64px; } .sponsor-mat .sp-hessian { height: 20px; } }
         .org-tile .org-udem { height: 48px; }
         @media (min-width: 961px) { .org-row li { width: calc((100% - 80px) / 6); max-width: 168px; } }
         @media (min-width: 641px) and (max-width: 960px) { .org-row { max-width: 560px; margin: 0 auto; } }
@@ -50,7 +57,7 @@
         @media (min-width: 961px) {
             .dates-prizes { grid-template-rows: repeat(4, auto); row-gap: 0; }
             .prizes-col, .sponsors-col { display: grid; grid-row: 1 / span 4; grid-template-rows: subgrid; }
-            .sponsors-col .sponsor-mat { align-self: end; }
+            .sponsors-col .sponsor-tier:not(.sponsor-tier--minor) { align-self: end; }
         }
         /* Section backgrounds */
         .section + .section { border-top: 0; }
@@ -69,7 +76,7 @@
                 <li><a href="#about">The Challenge</a></li>
                 <li><a href="#games">Games</a></li>
                 <li><a href="#prizes">Prizes</a></li>
-                <li><a href="#sponsors">Sponsor</a></li>
+                <li><a href="#sponsors">Sponsors</a></li>
                 <li><a href="#team">Team</a></li>
                 <li><a href="#signup">Stay Updated</a></li>
                 <li><a href="https://algonautsproject.com/2025/archive.html">Archive</a></li>
@@ -89,7 +96,7 @@
             <li><a href="#about">The Challenge</a></li>
             <li><a href="#games">Games</a></li>
             <li><a href="#prizes">Prizes</a></li>
-            <li><a href="#sponsors">Sponsor</a></li>
+            <li><a href="#sponsors">Sponsors</a></li>
             <li><a href="#team">Team</a></li>
             <li><a href="#signup">Stay Updated</a></li>
             <li><a href="https://algonautsproject.com/2025/archive.html">Archive</a></li>
@@ -145,12 +152,16 @@
                 <img class="brand-logo logo-c" src="img/logos/logo_text_light.png" alt="The Algonauts Project logo"><img class="brand-logo logo-w" src="img/logos/logo_text_dark.png" alt="The Algonauts Project logo">
                 <div class="hosts">
                     <a class="host host--cneuromod" href="https://www.cneuromod.ca/" target="_blank" rel="noopener">
-                        <span class="host-chip"><img src="img/CneuroMod.png" alt="CNeuroMod — The Courtois Project on Neuronal Modelling"></span>
                         <span class="host-cap">In collaboration with</span>
+                        <span class="host-chip"><img src="img/CneuroMod.png" alt="CNeuroMod — The Courtois Project on Neuronal Modelling"></span>
                     </a>
                     <a class="host host--ccn" href="http://2027.ccneuro.org/" target="_blank" rel="noopener">
-                        <span class="host-chip"><img src="img/logos/ccn_logo.png" alt="Cognitive Computational Neuroscience (CCN)"></span>
                         <span class="host-cap">Hosted at CCN 2027</span>
+                        <span class="host-chip"><img src="img/logos/ccn_logo.png" alt="Cognitive Computational Neuroscience (CCN)"></span>
+                    </a>
+                    <a class="host host--karavela" href="https://karavela.ai/en" target="_blank" rel="noopener">
+                        <span class="host-cap">Sponsored by</span>
+                        <span class="host-chip"><img src="img/sponsors/karavela_logo.svg" alt="Karavela"></span>
                     </a>
                 </div>
             </div>
@@ -192,7 +203,7 @@
         </div>
     </section>
 
-    <!-- Prizes and sponsor -->
+    <!-- Prizes and sponsors -->
     <section class="section" id="prizes">
         <div class="section-inner dates-prizes">
             <div class="prizes-col">
@@ -204,17 +215,26 @@
                     <li class="pd pd--2"><span class="px-icon pd-medal" data-px="medal"></span><span class="pd-rank">2nd<span class="sr-only"> place</span></span><span class="pd-amount">€4,500</span></li>
                     <li class="pd pd--3"><span class="px-icon pd-medal" data-px="medal"></span><span class="pd-rank">3rd<span class="sr-only"> place</span></span><span class="pd-amount">€3,000</span></li>
                 </ol>
-                <p class="prize-note">Each of the top three teams also receives €1,500 travel reimbursement and is invited to
+                <p class="prize-note">Each of the top three teams also receives €1,500 travel reimbursement from <a href="https://hessian.ai/" target="_blank" rel="noopener">hessian.AI</a> and is invited to
                 present at CCN 2027. Prize amounts are still being finalized.</p>
             </div>
 
-            <!-- Sponsor -->
+            <!-- Sponsors -->
             <div class="sponsors-col" id="sponsors">
-                <h2 class="h2 col-title">Sponsor</h2>
-                <p class="orgs-note">We thank our sponsor for supporting the 2027 challenge.</p>
-                <ul class="sponsor-mat">
-                    <li><a href="https://karavela.ai/en" target="_blank" rel="noopener"><img class="sp-karavela" src="img/sponsors/karavela_logo.svg" alt="Karavela" width="1538" height="258"></a></li>
-                </ul>
+                <h2 class="h2 col-title">Sponsors</h2>
+                <p class="orgs-note">We thank our sponsors for supporting the 2027 challenge.</p>
+                <div class="sponsor-tier">
+                    <p class="host-cap">Platinum sponsor</p>
+                    <ul class="sponsor-mat">
+                        <li><a href="https://karavela.ai/en" target="_blank" rel="noopener"><img class="sp-karavela" src="img/sponsors/karavela_logo.svg" alt="Karavela" width="1538" height="258"></a></li>
+                    </ul>
+                </div>
+                <div class="sponsor-tier sponsor-tier--minor">
+                    <p class="host-cap">Travel grants</p>
+                    <ul class="sponsor-mat sponsor-mat--minor">
+                        <li><a href="https://hessian.ai/" target="_blank" rel="noopener"><img class="sp-hessian" src="img/initiatives/hessian_ai.svg" alt="hessian.AI" width="308" height="63"></a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
