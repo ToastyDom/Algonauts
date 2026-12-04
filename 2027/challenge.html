@@ -180,7 +180,7 @@
             <div class="prose block">
                 <div class="btn-row">
                     <a href="data.html" class="btn btn-primary">Challenge data</a>
-                    <a href="#" class="btn btn-ghost">Participate on Codabench</a><!-- TODO -->
+                    <a href="https://www.codabench.org/competitions/18608/" class="btn btn-ghost" target="_blank" rel="noopener">Participate on Codabench</a>
                 </div>
             </div>
         </div>
@@ -232,7 +232,7 @@
                 <p>We will provide a submission template that lists the number of fMRI time points for each gameplay video. For the ID test game Super Mario All-Stars, you can find the template at <code>algonauts_2027.competitors/<wbr>mariostars/<wbr>fmri/<wbr>submission_template.tsv</code>. The time points are spaced 1.49 seconds apart. At each time point, you will predict one fMRI response value for each of the 1,134 brain parcels. For example, if the template lists 36 time points for a gameplay video, your predictions for that video will have 36 rows in chronological order and 1,134 columns, one per parcel.</p>
                 <p>The <a href="#">challenge submission section of the Development Kit</a><!-- TODO: direct link to the notebook's "Challenge submission" section --> will show how to use the submission template and how to format your predictions before uploading them to Codabench.</p>
                 <div class="btn-row submit-action">
-                    <a href="#" class="btn btn-primary">Submit on Codabench</a><!-- TODO: Codabench link -->
+                    <a href="https://www.codabench.org/competitions/18608/" class="btn btn-primary" target="_blank" rel="noopener">Submit on Codabench</a>
                 </div>
             </div>
 
@@ -294,7 +294,7 @@
                             <tr><td>Video</td><td>Activations from the final pooling layer of the pretrained Slow R50 video network, projected onto the first 100 principal components.</td></tr>
                             <tr><td>Audio</td><td>Mel-frequency cepstral coefficients (MFCCs), averaged within each TR and projected onto the first 10 principal components.</td></tr>
                             <tr><td>Controller actions</td><td>Fraction of each TR for which each controller action is held, using 8 action labels.</td></tr>
-                            <tr><td>Game events</td><td>Each event label’s <a href="data.html#game-events">text description</a> (such as “The player picks up a coin.” for <code>ItemCollected/Coin</code>) is encoded as a 384-dimensional embedding by the pretrained all-MiniLM-L6-v2 sentence encoder. For each TR, the embeddings of the events that occurred are summed, each weighted by the fraction of the TR during which the event was active (1 for instantaneous events). The total of these weights is appended as a 385th feature.</td></tr>
+                            <tr><td>Game events</td><td>Fraction of each TR during which game events are active for, multiplied (matrix multiplication) by an LLM (all-MiniLM-L6-v2) embedding of the events’ <a href="data.html#game-events">text description</a>. The sum of the fractions is appended as an additional feature.</td></tr>
                         </tbody>
                     </table>
                 </div>
