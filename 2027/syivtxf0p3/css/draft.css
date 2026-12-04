@@ -609,6 +609,10 @@ html[data-theme="light"] .only-dark, html:not([data-theme="light"]) .only-light 
 .sponsor-mat img { width: auto; max-width: 100%; object-fit: contain; }
 .sponsor-mat .sp-unique { height: 120px; }
 .sponsor-mat .sp-karavela { width: 220px; height: auto; }
+.sponsor-tier .host-cap { display: block; margin: 0 0 10px; }
+.sponsor-tier--minor { margin-top: 26px; }
+.sponsor-mat--minor li { flex-basis: 170px; min-height: 80px; }
+.sponsor-mat .sp-hessian { height: 26px; }
 
 /* ---------------------------------------------------------------------
    Challenge Data
@@ -816,6 +820,7 @@ html[data-theme="light"] .social-logos img { filter: brightness(0); opacity: .85
 .fc-logos img { width: auto; height: 30px; }
 .fc-logos .fc-unique { height: 62px; }
 .fc-logos .fc-karavela { width: 150px; height: auto; }
+.fc-logos .fc-hessian { height: 24px; }
 .fc-logos .fc-cneuromod { height: 36px; }
 .fc-logos .fc-ccn { height: 24px; }
 .fc-cap { font-size: .78rem; color: var(--text-dim); }
@@ -897,6 +902,8 @@ html[data-theme="light"] .social-logos img { filter: brightness(0); opacity: .85
     .sponsor-mat a { padding: 6px; }
     .sponsor-mat .sp-unique { height: 88px; }
     .sponsor-mat .sp-karavela { width: 132px; }
+    .sponsor-mat--minor li { flex-basis: calc(36% - 6px); min-height: 64px; }
+    .sponsor-mat .sp-hessian { height: 20px; }
     .fc-groups { gap: 22px; }
     .fc-group { flex: 1 1 100%; }
     .fc-logos { gap: 10px; }
