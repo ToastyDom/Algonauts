@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Challenge Data – Algonauts Project 2027</title>
-    <meta name="description" content="The Algonauts Project 2027 challenge data: gameplay video, audio, controller actions, game events and fMRI responses from the Courtois NeuroMod Project.">
+    <meta name="description" content="The Algonauts Project 2027 challenge data: gameplay video, audio, controller actions, game events and fMRI responses from the Courtois Project on Neural Modelling.">
     <meta name="author" content="The Algonauts Project">
     <!-- Colour theme -->
     <script>(function(){var r=document.documentElement,m=null,q=/[?&]theme=(light|dark|system)/.exec(location.search);if(q){m=q[1];try{if(m==='system')localStorage.removeItem('ap27-theme');else localStorage.setItem('ap27-theme',m);}catch(e){}try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}else{try{m=localStorage.getItem('ap27-theme');}catch(e){}}if(m!=='light'&&m!=='dark')m='system';var t=m!=='system'?m:(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');r.setAttribute('data-theme',t);r.setAttribute('data-theme-pref',m);})();</script>
@@ -63,7 +63,7 @@
         <div class="page-head-inner">
             <div>
                 <h1>Challenge Data</h1>
-                <p class="lead">The Courtois NeuroMod Project (CNeuroMod) recorded gameplay video, audio, controller actions and game events while five subjects played retro video games. Functional magnetic resonance imaging (fMRI) measured their brain responses during play.</p>
+                <p class="lead">The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay video, audio, controller actions and game events while five subjects played retro video games. Functional magnetic resonance imaging (fMRI) measured their brain responses during play.</p>
                 <div class="btn-row">
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform?usp=dialog" class="btn btn-primary" target="_blank" rel="noopener">Request data access</a>
                 </div>
@@ -100,7 +100,7 @@
             <div class="prose">
                 <h2 class="h2" style="margin-bottom:14px">Access the data</h2>
                 <p>The challenge data are collected and curated by the
-                <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener">Courtois NeuroMod Project</a>.
+                <a href="https://www.cneuromod.ca/" target="_blank" rel="noopener">Courtois Project on Neural Modelling</a>.
                 The <code>README.md</code> in each game folder explains the annotations, gameplay videos and game-specific details. See the <a href="#files">file structure</a> for the layout of the gameplay and fMRI data.</p>
             </div>
             <div>
@@ -180,6 +180,10 @@
                         keep the corresponding fMRI responses hidden. Model performance on these games determines the final
                         challenge ranking.</p>
                     </div>
+                    <p class="tg-note"><strong>Important note.</strong> The OOD games are new games, so their gameplay data may contain
+                    controller actions and game events that do not occur in the model training games, and the set of action
+                    and event labels may grow or change. Encoding models should therefore not assume that the same actions
+                    and events occur across all games.</p>
                 </section>
             </div>
 
@@ -383,7 +387,7 @@
                 <p>The <a href="https://docs.cneuromod.ca/contents/timeseries.html#code" target="_blank" rel="noopener">CNeuroMod time series extraction pipeline</a> uses fMRI BOLD signal preprocessed with fMRIPrep in MNI152NLin2009cAsym space, and consists of several steps. Denoising includes a cosine high-pass filter and regression of 24 motion parameters, the mean white matter and cerebrospinal fluid signals, and the global signal. The voxel signals are smoothed with a 5 mm full width at half maximum (FWHM) kernel. Within each run, each voxel’s time series is then <em class="stat">z</em>-scored before the voxel-signals are averaged within each of the 1,134 brain parcels. The resulting parcel time series have a mean of approximately zero within each run, but their standard deviations can differ from one.</p>
             </div>
             <dl class="dl block">
-                <dt>Format</dt><dd>One HDF5 (<code>.h5</code>) file per subject and training game, with one <code>float32</code> array per fMRI run.</dd>
+                <dt>Format</dt><dd>One HDF5 (<code>.h5</code>) file per subject and training game, with one time series per fMRI run, stored as a <code>float32</code> array.</dd>
                 <dt>Run array</dt><dd>Shape <code>(N, 1134)</code>, where N is the number of time points in the run. Each row contains one BOLD response value per parcel. The interval between rows is the repetition time (TR), 1.49 seconds.</dd>
                 <dt>Atlas</dt><dd>The <a href="https://docs.cneuromod.ca/contents/timeseries.html#file-details" target="_blank" rel="noopener">CNeuroMod 2026 atlas</a> combines 996 cortical parcels from Schaefer 1000 (7 networks), 50 subcortical parcels from Tian S3, and 88 cerebellar parcels from Nettekoven Asym 128. Time series were extracted using each subject’s grey-matter-masked version of the atlas, available in <code>atlases/</code>.</dd>
             </dl>
@@ -424,7 +428,7 @@
 
             <div class="prose block">
                 <h2>License</h2>
-                <p>The data were collected and curated by the Courtois NeuroMod Project. Subjects chose to openly share
+                <p>The data were collected and curated by the Courtois Project on Neural Modelling. Subjects chose to openly share
                 their data under a <a href="https://creativecommons.org/public-domain/cc0/" target="_blank" rel="noopener">Creative
                 Commons CC0 license</a>; third-party video game material remains subject to its original copyright. See the
                 dataset READMEs and <a href="https://docs.cneuromod.ca/contents/license.html" target="_blank" rel="noopener">CNeuroMod’s

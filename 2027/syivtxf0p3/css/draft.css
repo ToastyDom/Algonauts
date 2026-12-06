@@ -655,6 +655,8 @@ html[data-theme="light"] .only-dark, html:not([data-theme="light"]) .only-light 
 .test-game > .tg-text { grid-row: 3; }
 .tg-title h3 { margin-top: 0; }
 .tg-text p { margin: 12px 0 0; color: var(--text-2); max-width: 66ch; }
+.test-game > .tg-note { grid-column: 1 / -1; grid-row: 4; margin: 22px 0 0; padding: 14px 18px; background: var(--soft); border-radius: var(--r); color: var(--text-2); font-size: .9rem; line-height: 1.55; }
+.tg-note strong { color: var(--text); font-weight: 600; }
 .cat-shot--hidden { display: grid; place-items: center; }
 .cat-shot--hidden img { width: clamp(48px, 24%, 96px); height: auto; }
 
