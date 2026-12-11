@@ -702,6 +702,7 @@ html[data-theme="light"] .only-dark, html:not([data-theme="light"]) .only-light 
 .ex-timeline--narrow { display: none; max-width: 520px; }
 .ex-timeline--narrow .lab, .ex-timeline--narrow .ax { font-size: 12px; }
 .ex-timeline--narrow .lab { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.ex-more { margin: 22px 0 0; color: var(--text-2); }
 .ex-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 0; font-size: .84rem; color: var(--text-dim); }
 .ex-legend span::before { content: ""; display: inline-block; width: 14px; height: 9px; margin-right: 7px; vertical-align: 0; }
 .ex-legend .l-a::before { background: var(--tl-action); }
