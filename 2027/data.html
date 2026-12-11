@@ -113,7 +113,7 @@
             <div>
             <ol class="num-list" style="margin-top:6px">
                 <li>Fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform?usp=dialog" target="_blank" rel="noopener">data access form</a>.</li>
-                <li>You receive the link to the repository with the full <strong>challenge data</strong>, and another link with a
+                <li>You receive the link to the repository with the full <strong>challenge data</strong> (about 27.8 GB), and another link with a
                 subset of the challenge data used in the Development Kit.</li>
                 <li>Follow the <a href="challenge.html#baseline">Development Kit</a> to explore the tutorial data.</li>
             </ol>
@@ -187,9 +187,9 @@
                         keep the corresponding fMRI responses hidden. Model performance on these games determines the final
                         challenge ranking.</p>
                     </div>
-                    <p class="tg-note"><strong>Important note.</strong> The OOD games are new games, so their gameplay data may contain
-                    controller actions and game events that do not occur in the model training games, and the set of action
-                    and event labels may grow or change. Encoding models should therefore not assume that the same actions
+                    <p class="tg-note"><strong>Important note.</strong> The OOD games are entirely new games, distinct from the model training games and the ID test game. Their gameplay data may therefore contain
+                    controller actions and game events that do not occur in the released games, and the set of action
+                    and event labels may grow or change. Encoding models should not assume that the same actions
                     and events occur across all games. The updated lists of controller actions and game events will be
                     released together with the OOD gameplay data.</p>
                 </section>
@@ -250,7 +250,8 @@
                 <dt>Controller actions</dt>
                 <dd>The events table records button presses and holds, including directional inputs. For example, <code>Action/Jump</code> marks a press of the jump button, and its duration gives the time the button was held for.</dd>
                 <dt id="game-events">Game events</dt>
-                <dd>Game event annotations describe what happened during play, such as <code>ItemCollected/Coin</code>, <code>EnemyDefeated/Stomp/Goomba</code>, <code>PlayerDamaged</code>, or <code>LevelCompleted</code>. Across the four games there are 258 distinct game event labels, excluding controller actions and rows labeled <code>Repetition</code>. The events table uses one <code>Repetition</code> row to identify each gameplay video. Each game’s <code>task-&lt;game&gt;_events.json</code> file gives a short text description of each game event label, such as “The player picks up a coin.” for <code>ItemCollected/Coin</code>.</dd>
+                <dd>Game event annotations describe what happened during play, such as <code>ItemCollected/Coin</code>, <code>EnemyDefeated/Stomp/Goomba</code>, <code>PlayerDamaged</code>, or <code>LevelCompleted</code>. Across the four games there are 258 distinct game event labels, excluding controller actions and rows labeled <code>Repetition</code>. The events table uses one <code>Repetition</code> row to identify each gameplay video. Each game’s <code>task-&lt;game&gt;_events.json</code> file gives a short text description of each game event label, such as “The player picks up a coin.” for <code>ItemCollected/Coin</code>.
+                <p class="dd-note"><strong>Annotation accuracy.</strong> The game events were extracted by RAM mining, which reconstructs events from the game’s memory variables without access to the game’s source code. Despite our best efforts, this process is vulnerable to edge cases that may have escaped our validation. The game event annotations are therefore not ground truth, and we advise challenge participants to use them with caution, as we cannot guarantee their accuracy in all cases.</p></dd>
                 <dt>Timing</dt>
                 <dd>The fMRI run has one continuous timeline, while each gameplay video starts at zero. Each event therefore has two timestamps, both in seconds: <code>onset</code> tells you how far into the fMRI run the event begins, and <code>onset_in_video</code> tells you how far into the corresponding gameplay video it begins. Each gameplay video has a <code>Repetition</code> row in the events table that links the two timelines. Its <code>onset</code> gives the video’s start time within the fMRI run, and its <code>duration</code> gives the video’s length. In the example below, <code>stim_file</code> gives the path to the <code>.mp4</code> file containing the video and audio. Frame numbers are counted from the start of that video.</dd>
             </dl>
@@ -411,13 +412,16 @@
     <section class="panel" id="files" role="tabpanel" aria-labelledby="tab-files">
         <div class="panel-inner">
             <h2>File structure</h2>
-            <p class="prose">The top-level <code>README.md</code> gives an overview of the challenge data. The repository contains one folder per game (<code>mario/</code>, <code>mario3/</code>, <code>shinobi/</code> and <code>mariostars/</code>) and a shared <code>atlases/</code> folder.</p>
+            <p class="prose">The top-level <code>README.md</code> gives an overview of the challenge data. The repository contains one folder per game (<code>mario/</code>, <code>mario3/</code>, <code>shinobi/</code> and <code>mariostars/</code>), a shared <code>atlases/</code> folder, and the code of the challenge baseline encoding model in <code>code/</code>. At the top level, <code>event_vocabulary.json</code> lists the controller actions and game events of all four games with their descriptions.</p>
             <p class="prose">Each game folder contains its own <code>README.md</code> and the gameplay data in <code>gamelogs/</code>. For the three model training games, <code>fmri/</code> contains the corresponding fMRI responses. For the ID test game, Super Mario All-Stars, <code>mariostars/fmri/</code> contains the submission template. We withhold the corresponding fMRI responses.</p>
             <p class="prose">Within <code>gamelogs/</code>, the <code>task-&lt;game&gt;_events.json</code> file describes the game’s event labels. The gameplay videos and annotations are organized by subject and scanning session. In the example below, <code>sub-01</code> identifies the subject and <code>ses-001</code> identifies the session.</p>
             <p class="prose">Each session has two folders. <code>game_events/</code> contains one events table per fMRI run, and <code>game_replays/</code> contains the gameplay videos (<code>*_recording.mp4</code>). In the example below, both files share <code>rep-000</code> because they belong to the same gameplay video, identified by a row labeled <code>Repetition</code> in the events table. The <code>*_lowlevel.npy</code> file contains per-frame luminance, optical flow and audio envelope.</p>
             <p class="prose">The shared <code>atlases/</code> folder contains the CNeuroMod 2026 atlas in MNI152NLin2009cAsym space, the grey-matter-masked atlas used for each subject, and a parcel table that maps label values to brain region names.</p>
 <pre class="codeblock">algonauts_2027.competitors/
 ├── README.md
+├── event_vocabulary.json                                  <span class="c"># controller actions and game events of all four games</span>
+├── code/
+│   └── challenge_baseline_model/
 ├── <span class="h">mario/</span>
 │   ├── README.md                                          <span class="c"># game README</span>
 │   ├── gamelogs/

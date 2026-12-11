@@ -713,6 +713,8 @@ html[data-theme="light"] .only-dark, html:not([data-theme="light"]) .only-light 
 .dl dt { font-weight: 700; color: var(--text); padding: 13px 0; border-top: 1px solid var(--line); }
 .dl dd { margin: 0; padding: 13px 0; border-top: 1px solid var(--line); color: var(--text-2); }
 .dl dd code { font-size: .8em; }
+.dl dd .dd-note { margin: 12px 0 0; }
+.dd-note strong { color: var(--text); font-weight: 600; }
 
 .codeblock { margin: 0; padding: 16px 18px; border-radius: var(--r); background: var(--bg-band); border: 1px solid var(--line); color: var(--code-text); font-family: var(--font-mono); font-size: .8rem; line-height: 1.65; overflow-x: auto; white-space: pre; }
 .codeblock .c { color: var(--code-c); }
