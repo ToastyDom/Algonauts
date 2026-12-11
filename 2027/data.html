@@ -412,7 +412,7 @@
             <p class="prose">The top-level <code>README.md</code> gives an overview of the challenge data. The repository contains one folder per game (<code>mario/</code>, <code>mario3/</code>, <code>shinobi/</code> and <code>mariostars/</code>) and a shared <code>atlases/</code> folder.</p>
             <p class="prose">Each game folder contains its own <code>README.md</code> and the gameplay data in <code>gamelogs/</code>. For the three model training games, <code>fmri/</code> contains the corresponding fMRI responses. For the ID test game, Super Mario All-Stars, <code>mariostars/fmri/</code> contains the submission template. We withhold the corresponding fMRI responses.</p>
             <p class="prose">Within <code>gamelogs/</code>, the <code>task-&lt;game&gt;_events.json</code> file describes the game’s event labels. The gameplay videos and annotations are organized by subject and scanning session. In the example below, <code>sub-01</code> identifies the subject and <code>ses-001</code> identifies the session.</p>
-            <p class="prose">Each session has two folders. <code>game_events/</code> contains one events table per fMRI run, and <code>game_replays/</code> contains the gameplay videos (<code>*_recording.mp4</code>). In the example below, all three files share <code>rep-000</code> because they belong to the same gameplay video, identified by a row labeled <code>Repetition</code> in the events table. The <code>*_summary.json</code> file gives summary statistics such as duration, score and lives lost, and <code>*_lowlevel.npy</code> contains per-frame luminance, optical flow and audio envelope.</p>
+            <p class="prose">Each session has two folders. <code>game_events/</code> contains one events table per fMRI run, and <code>game_replays/</code> contains the gameplay videos (<code>*_recording.mp4</code>). In the example below, both files share <code>rep-000</code> because they belong to the same gameplay video, identified by a row labeled <code>Repetition</code> in the events table. The <code>*_lowlevel.npy</code> file contains per-frame luminance, optical flow and audio envelope.</p>
             <p class="prose">The shared <code>atlases/</code> folder contains the CNeuroMod 2026 atlas in MNI152NLin2009cAsym space, the grey-matter-masked atlas used for each subject, and a parcel table that maps label values to brain region names.</p>
 <pre class="codeblock">algonauts_2027.competitors/
 ├── README.md
@@ -425,7 +425,6 @@
 │   │       │   └── sub-01_ses-001_task-mario_run-01_desc-annotated_events.tsv
 │   │       └── game_replays/
 │   │           ├── sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_recording.mp4
-│   │           ├── sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_summary.json
 │   │           └── sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_lowlevel.npy
 │   └── fmri/
 │       └── sub-01_task-mario_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_timeseries.h5
